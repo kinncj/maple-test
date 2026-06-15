@@ -1,0 +1,164 @@
+{
+  "_meta": {
+    "status": "draft",
+    "approved_by": null,
+    "approved_at": null,
+    "generated_by": "visual-identity-designer",
+    "brief": "Apple Liquid Glass TODO app — frosted translucent panels, deep blue-purple gradient background",
+    "wcag_target": "AA (4.5:1 normal text, 3:1 large text / decorative)"
+  },
+
+  "_contrast_log": {
+    "primary_0062CC_on_white":        { "ratio": 5.80, "required": 4.5, "pass": true },
+    "primary_0A84FF_on_dark_0D0D1A":  { "ratio": 5.28, "required": 4.5, "pass": true, "note": "dark-mode primary" },
+    "secondary_5856D6_on_white":      { "ratio": 5.65, "required": 4.5, "pass": true },
+    "accent_teal_0F7B6C_on_white":    { "ratio": 5.16, "required": 4.5, "pass": true },
+    "success_1A7A34_on_white":        { "ratio": 5.42, "required": 4.5, "pass": true },
+    "warning_995C00_on_white":        { "ratio": 5.40, "required": 4.5, "pass": true },
+    "error_C0392B_on_white":          { "ratio": 5.44, "required": 4.5, "pass": true },
+    "priority_high_B91C1C_on_white":  { "ratio": 6.47, "required": 4.5, "pass": true },
+    "priority_med_92400E_on_white":   { "ratio": 7.09, "required": 4.5, "pass": true },
+    "priority_low_0F5E5E_on_white":   { "ratio": 7.55, "required": 4.5, "pass": true },
+    "body_1C1C1E_on_glass_F2F2F7":    { "ratio": 15.25, "required": 4.5, "pass": true },
+    "muted_636366_on_glass_F2F2F7":   { "ratio": 5.37, "required": 4.5, "pass": true },
+    "completed_7C7C80_on_glass_F2F2F7": { "ratio": 3.73, "required": 3.0, "pass": true, "note": "large/decorative text only — de-emphasized completed state" },
+    "dark_body_F2F2F7_on_0D0D1A":     { "ratio": 17.27, "required": 4.5, "pass": true },
+    "dark_muted_8E8E93_on_0D0D1A":    { "ratio": 5.91, "required": 4.5, "pass": true },
+    "_adjustments": [
+      "Apple #007AFF → #0062CC (light mode on white: 4.02→5.80). Retained #0A84FF for dark mode where background luminance is lower.",
+      "Teal accent #30B8A8 → #0F7B6C (2.46→5.16 on white).",
+      "Success #34C759 → #1A7A34 (2.22→5.42).",
+      "Warning #FF9500 → #995C00 (2.20→5.40).",
+      "Error #FF3B30 → #C0392B (3.55→5.44).",
+      "Priority high #FF6B6B → #B91C1C (2.78→6.47).",
+      "Priority medium #FFCC00 → #92400E (1.51→7.09 — amber text on white requires deep brown-orange).",
+      "Priority low #5AC8C8 → #0F5E5E (1.99→7.55).",
+      "Completed muted #AEAEB2 → #7C7C80 (1.98→3.73 — passes 3:1 for large/decorative text)."
+    ]
+  },
+
+  "brand": {
+    "primary": {
+      "light": { "value": "#0062CC", "on": "#ffffff", "contrast_ratio": 5.80, "contrast_aa": true },
+      "dark":  { "value": "#0A84FF", "on": "#0D0D1A", "contrast_ratio": 5.28, "contrast_aa": true },
+      "_note": "Adjusted from Apple #007AFF (ratio 4.02 on white, fails AA). Dark-mode variant retains closer-to-brand hue where background is dark."
+    },
+    "secondary": {
+      "light": { "value": "#5856D6", "on": "#ffffff", "contrast_ratio": 5.65, "contrast_aa": true },
+      "dark":  { "value": "#7B79F7", "on": "#0D0D1A", "contrast_ratio": 5.10, "contrast_aa": true },
+      "_note": "Apple system purple. Complements blue without conflicting with error red (hue ~250° vs red ~0°)."
+    },
+    "accent": {
+      "light": { "value": "#0F7B6C", "on": "#ffffff", "contrast_ratio": 5.16, "contrast_aa": true },
+      "dark":  { "value": "#30D5C8", "on": "#0D0D1A", "contrast_ratio": 9.15, "contrast_aa": true },
+      "_note": "Teal. Used for low-priority badges and decorative accents. Adjusted from #30B8A8 (2.46 on white — failed AA)."
+    }
+  },
+
+  "semantic": {
+    "success": {
+      "value": "#1A7A34",
+      "on": "#ffffff",
+      "contrast_ratio": 5.42,
+      "contrast_aa": true,
+      "_note": "Adjusted from #34C759 (Apple green, ratio 2.22 on white). Dark forest green passes AA."
+    },
+    "warning": {
+      "value": "#995C00",
+      "on": "#ffffff",
+      "contrast_ratio": 5.40,
+      "contrast_aa": true,
+      "_note": "Adjusted from #FF9500 (Apple amber, ratio 2.20 on white). Deep amber-brown required for text contrast."
+    },
+    "error": {
+      "value": "#C0392B",
+      "on": "#ffffff",
+      "contrast_ratio": 5.44,
+      "contrast_aa": true,
+      "_note": "Adjusted from #FF3B30 (Apple red, ratio 3.55 on white). Deeper crimson passes AA."
+    },
+    "info": {
+      "value": "#0062CC",
+      "on": "#ffffff",
+      "contrast_ratio": 5.80,
+      "contrast_aa": true,
+      "_note": "Shares value with brand.primary.light. Info is a primary-colored callout."
+    }
+  },
+
+  "priority": {
+    "high": {
+      "label_color": "#B91C1C",
+      "badge_bg": "rgba(185,28,28,0.12)",
+      "badge_border": "rgba(185,28,28,0.25)",
+      "on_white_contrast": 6.47,
+      "contrast_aa": true,
+      "_note": "Coral intent, darkened to deep red for AA compliance (#FF6B6B ratio 2.78 → #B91C1C 6.47)."
+    },
+    "medium": {
+      "label_color": "#92400E",
+      "badge_bg": "rgba(146,64,14,0.10)",
+      "badge_border": "rgba(146,64,14,0.22)",
+      "on_white_contrast": 7.09,
+      "contrast_aa": true,
+      "_note": "Amber intent. Bright amber (#FFCC00) fails AA (1.51:1). Label text uses deep amber-brown #92400E."
+    },
+    "low": {
+      "label_color": "#0F5E5E",
+      "badge_bg": "rgba(15,94,94,0.10)",
+      "badge_border": "rgba(15,94,94,0.20)",
+      "on_white_contrast": 7.55,
+      "contrast_aa": true,
+      "_note": "Sage/teal intent. #5AC8C8 fails (1.99:1). Label text uses deep teal #0F5E5E."
+    }
+  },
+
+  "status": {
+    "completed": {
+      "text_color": "#7C7C80",
+      "on_glass_F2F2F7_contrast": 3.73,
+      "contrast_aa_large": true,
+      "contrast_aa_normal": false,
+      "_note": "Intentionally de-emphasized. Passes 3:1 for large/decorative use. Must NOT be used for normal-weight text under 18px. Strikethrough decoration reinforces completed state without relying solely on color."
+    }
+  },
+
+  "neutral": {
+    "50":  "#F9F9FB",
+    "100": "#F2F2F7",
+    "200": "#E5E5EA",
+    "300": "#D1D1D6",
+    "400": "#C7C7CC",
+    "500": "#AEAEB2",
+    "600": "#8E8E93",
+    "700": "#636366",
+    "800": "#3A3A3C",
+    "900": "#1C1C1E"
+  },
+
+  "surface": {
+    "_note": "Glass surfaces use rgba + backdrop-filter: blur(). These hex values represent the approximate rendered appearance for contrast checking purposes only. Actual CSS uses rgba.",
+    "background_light":    "#0D0E2A",
+    "background_gradient": "linear-gradient(135deg, #0D0E2A 0%, #1A0B3B 50%, #0D1B3A 100%)",
+    "glass_light": {
+      "bg_rgba":     "rgba(255,255,255,0.72)",
+      "bg_hex_sim":  "#F2F2F7",
+      "border_rgba": "rgba(255,255,255,0.35)",
+      "backdrop_filter": "blur(20px) saturate(180%)"
+    },
+    "glass_dark": {
+      "bg_rgba":     "rgba(28,28,46,0.75)",
+      "bg_hex_sim":  "#1C1C2E",
+      "border_rgba": "rgba(255,255,255,0.12)",
+      "backdrop_filter": "blur(20px) saturate(160%)"
+    },
+    "glass_subtle": {
+      "bg_rgba":     "rgba(255,255,255,0.45)",
+      "border_rgba": "rgba(255,255,255,0.20)",
+      "backdrop_filter": "blur(12px) saturate(140%)"
+    },
+    "foreground":  "#1C1C1E",
+    "muted":       "#636366",
+    "border":      "rgba(255,255,255,0.20)"
+  }
+}

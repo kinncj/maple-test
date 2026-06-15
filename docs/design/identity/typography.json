@@ -1,0 +1,107 @@
+{
+  "_meta": {
+    "status": "draft",
+    "approved_by": null,
+    "approved_at": null,
+    "generated_by": "visual-identity-designer"
+  },
+
+  "families": {
+    "sans": {
+      "stack": "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, 'Helvetica Neue', Arial, sans-serif",
+      "mantine_key": "fontFamily",
+      "_note": "System-UI stack. On macOS/iOS renders San Francisco. On Windows: Segoe UI via system-ui. Zero font payload — no Google Fonts request. SF Pro is not licensed for @font-face; system stack is the correct approach."
+    },
+    "mono": {
+      "stack": "'SF Mono', 'Fira Code', 'Fira Mono', 'JetBrains Mono', 'Cascadia Code', ui-monospace, 'Courier New', monospace",
+      "mantine_key": "fontFamilyMonospace",
+      "_note": "SF Mono available on Apple platforms; Fira Code / JetBrains Mono as fallback (both free, Google Fonts). Used for task IDs, timestamps, code blocks if any."
+    },
+    "serif": null
+  },
+
+  "scale": {
+    "_base_rem": "16px",
+    "_note": "All sizes in rem. Line-height values are unitless multipliers (preferred) expressed as explicit rem pairs for Mantine compatibility.",
+    "xs": {
+      "size": "0.75rem",
+      "size_px": 12,
+      "line_height": "1rem",
+      "line_height_px": 16,
+      "mantine_key": "fontSizes.xs"
+    },
+    "sm": {
+      "size": "0.875rem",
+      "size_px": 14,
+      "line_height": "1.25rem",
+      "line_height_px": 20,
+      "mantine_key": "fontSizes.sm"
+    },
+    "md": {
+      "size": "1rem",
+      "size_px": 16,
+      "line_height": "1.5rem",
+      "line_height_px": 24,
+      "mantine_key": "fontSizes.md"
+    },
+    "lg": {
+      "size": "1.125rem",
+      "size_px": 18,
+      "line_height": "1.75rem",
+      "line_height_px": 28,
+      "mantine_key": "fontSizes.lg"
+    },
+    "xl": {
+      "size": "1.25rem",
+      "size_px": 20,
+      "line_height": "1.75rem",
+      "line_height_px": 28,
+      "mantine_key": "fontSizes.xl"
+    },
+    "2xl": {
+      "size": "1.5rem",
+      "size_px": 24,
+      "line_height": "2rem",
+      "line_height_px": 32
+    },
+    "3xl": {
+      "size": "1.875rem",
+      "size_px": 30,
+      "line_height": "2.25rem",
+      "line_height_px": 36
+    },
+    "4xl": {
+      "size": "2.25rem",
+      "size_px": 36,
+      "line_height": "2.5rem",
+      "line_height_px": 40
+    }
+  },
+
+  "weights": {
+    "regular":  { "value": 400, "mantine_note": "default body weight" },
+    "medium":   { "value": 500, "mantine_note": "input labels, secondary headings" },
+    "semibold": { "value": 600, "mantine_note": "primary headings, active states" },
+    "bold":     { "value": 700, "mantine_note": "marketing/display only — avoid in dense UI" }
+  },
+
+  "letter_spacing": {
+    "tight":   "-0.015em",
+    "normal":  "0em",
+    "wide":    "0.025em",
+    "widest":  "0.08em",
+    "_note": "wide/widest for ALL-CAPS labels (priority badges, status chips). tight for large display headings ≥2xl."
+  },
+
+  "ui_roles": {
+    "_note": "Maps semantic UI roles to scale + weight. Feeds Mantine headings and text component defaults.",
+    "app_title":       { "size": "2xl",  "weight": "semibold", "letter_spacing": "tight" },
+    "section_heading": { "size": "lg",   "weight": "semibold", "letter_spacing": "tight" },
+    "todo_text":       { "size": "md",   "weight": "regular",  "letter_spacing": "normal" },
+    "todo_completed":  { "size": "md",   "weight": "regular",  "letter_spacing": "normal", "decoration": "line-through", "color_role": "status.completed.text_color" },
+    "label_badge":     { "size": "xs",   "weight": "semibold", "letter_spacing": "widest", "transform": "uppercase" },
+    "timestamp":       { "size": "xs",   "weight": "regular",  "family": "mono", "letter_spacing": "normal" },
+    "input_text":      { "size": "md",   "weight": "regular",  "letter_spacing": "normal" },
+    "button_label":    { "size": "sm",   "weight": "semibold", "letter_spacing": "wide" }
+  }
+}

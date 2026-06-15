@@ -1,0 +1,8 @@
+{
+  "default": {
+    "import": ["tests/features/step-definitions/**/*.mjs"],
+    "format": ["progress-bar"],
+    "publishQuiet": true,
+    "strict": false
+  }
+}

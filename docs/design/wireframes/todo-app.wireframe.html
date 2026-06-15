@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TODO-001 Wireframes — Single-Page TODO Application</title>
+  <style>
+    /* ── reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: monospace;
+      font-size: 13px;
+      background: #e8e8e8;
+      color: #111;
+      padding: 24px;
+    }
+
+    h1 { font-size: 18px; margin-bottom: 4px; font-family: sans-serif; }
+    .meta { font-size: 11px; color: #666; margin-bottom: 32px; font-family: sans-serif; }
+    .status-badge {
+      display: inline-block;
+      border: 1px solid #999;
+      padding: 1px 6px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+      margin-left: 8px;
+    }
+
+    /* ── screen wrapper ── */
+    .screen {
+      margin-bottom: 48px;
+    }
+
+    .screen-title {
+      font-family: sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      border-bottom: 2px solid #333;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .screen-note {
+      font-family: sans-serif;
+      font-size: 11px;
+      color: #555;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    /* ── 3-pane layout ── */
+    .app-frame {
+      border: 2px solid #333;
+      background: #f5f5f5;
+    }
+
+    .app-bar {
+      background: #d0d0d0;
+      border-bottom: 2px dashed #999;
+      padding: 6px 12px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .pane-row {
+      display: flex;
+      min-height: 420px;
+    }
+
+    .pane {
+      border: 1px dashed #999;
+      padding: 10px;
+      position: relative;
+    }
+
+    .pane-left {
+      width: 200px;
+      flex-shrink: 0;
+      background: #ececec;
+      border-right: 2px dashed #888;
+    }
+
+    .pane-center {
+      flex: 1;
+      background: #f8f8f8;
+      min-width: 0;
+    }
+
+    .pane-right {
+      width: 180px;
+      flex-shrink: 0;
+      background: #ececec;
+      border-left: 2px dashed #888;
+    }
+
+    /* ── pane section labels ── */
+    .section-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+      margin-top: 8px;
+    }
+    .section-label:first-child { margin-top: 0; }
+
+    /* ── category list ── */
+    .cat-item {
+      display: flex;
+      align-items: center;
+      padding: 3px 4px;
+      cursor: default;
+    }
+    .cat-item.selected { background: #ccc; font-weight: bold; }
+    .cat-item .cat-name { flex: 1; }
+    .cat-item .cat-count { color: #666; font-size: 11px; margin-right: 4px; }
+    .cat-item .cat-actions { font-size: 10px; color: #888; }
+    .cat-item.locked .cat-actions { display: none; }
+    .cat-item.locked .cat-name::after { content: " (locked)"; font-size: 10px; color: #999; }
+
+    /* ── filter section ── */
+    .filter-group { margin-bottom: 8px; }
+    .filter-group-label { font-size: 10px; color: #555; margin-bottom: 3px; }
+    .radio-row { display: flex; align-items: center; gap: 4px; padding: 1px 0; font-size: 12px; }
+    .radio-box { width: 10px; height: 10px; border: 1px solid #555; display: inline-block; flex-shrink: 0; }
+    .radio-box.checked { background: #333; }
+
+    /* ── buttons ── */
+    .btn {
+      display: inline-block;
+      border: 1px solid #555;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-family: monospace;
+      background: #ddd;
+      cursor: default;
+      margin: 2px 0;
+    }
+    .btn.primary {
+      border: 2px solid #333;
+      background: #ccc;
+      font-weight: bold;
+    }
+    .btn.destructive {
+      border: 1px solid #a00;
+      color: #a00;
+    }
+    .btn.disabled {
+      border-color: #bbb;
+      color: #bbb;
+    }
+    .btn.small { font-size: 10px; padding: 1px 5px; }
+
+    /* ── center pane ── */
+    .center-chips {
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .chip {
+      border: 1px solid #777;
+      padding: 1px 6px;
+      font-size: 11px;
+      background: #e0e0e0;
+    }
+    .chip .x { margin-left: 4px; color: #555; }
+
+    .empty-state {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+      color: #777;
+      font-size: 13px;
+      text-align: center;
+      border: 1px dashed #ccc;
+      margin: 8px 0;
+    }
+
+    .todo-card {
+      border: 1px solid #ccc;
+      background: #f0f0f0;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      position: relative;
+    }
+    .todo-card .todo-title {
+      font-weight: bold;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .todo-card .todo-title.completed { text-decoration: line-through; color: #888; }
+    .checkbox {
+      width: 12px;
+      height: 12px;
+      border: 1px solid #555;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .checkbox.checked { background: #555; }
+    .todo-meta { font-size: 11px; color: #666; display: flex; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      border: 1px solid #888;
+      padding: 0 4px;
+      font-size: 10px;
+    }
+    .badge.high { border-color: #a00; color: #a00; }
+    .badge.overdue { border-color: #a00; color: #a00; }
+    .todo-actions { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
+
+    /* ── calendar ── */
+    .calendar-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .cal-grid { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .cal-grid th { text-align: center; padding: 2px; color: #555; font-weight: normal; font-size: 10px; }
+    .cal-grid td { text-align: center; padding: 3px 1px; cursor: default; }
+    .cal-grid td.today { background: #ccc; font-weight: bold; }
+    .cal-grid td.selected { outline: 2px solid #333; font-weight: bold; }
+    .cal-grid td .dot { display: block; width: 4px; height: 4px; background: #555; border-radius: 50%; margin: 1px auto 0; }
+    .cal-legend { font-size: 10px; color: #666; margin-top: 6px; }
+
+    /* ── modal overlay ── */
+    .modal-overlay {
+      background: #bbb;
+      border: 3px solid #888;
+      padding: 20px;
+    }
+    .modal-backdrop-note {
+      font-size: 10px;
+      color: #777;
+      text-align: center;
+      padding: 8px;
+      border: 1px dashed #aaa;
+      margin-bottom: 12px;
+    }
+    .modal-box {
+      border: 2px solid #444;
+      background: #f0f0f0;
+      padding: 16px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-label {
+      display: block;
+      font-size: 11px;
+      margin-bottom: 3px;
+      color: #444;
+    }
+    .form-label .req { color: #a00; }
+    .form-input {
+      display: block;
+      width: 100%;
+      border: 1px solid #aaa;
+      padding: 4px 6px;
+      font-size: 12px;
+      font-family: monospace;
+      background: #fafafa;
+    }
+    .form-input.error { border-color: #a00; }
+    .form-textarea { height: 52px; resize: none; }
+    .form-select { width: 100%; }
+    .inline-error {
+      font-size: 10px;
+      color: #a00;
+      margin-top: 2px;
+    }
+    .inline-error.hidden { display: none; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 8px;
+      border-top: 1px solid #ccc;
+    }
+
+    /* ── warning dialog ── */
+    .warning-text {
+      font-size: 13px;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .warning-sub {
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    /* ── annotations ── */
+    .annotation {
+      font-family: sans-serif;
+      font-size: 11px;
+      color: #555;
+      border-left: 3px solid #aaa;
+      padding-left: 8px;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+    .annotation strong { color: #333; }
+
+    .variants-label {
+      font-family: sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #888;
+      margin: 16px 0 6px;
+    }
+
+    hr.screen-divider {
+      border: none;
+      border-top: 1px dashed #aaa;
+      margin: 12px 0;
+    }
+
+    /* ── tab order box ── */
+    .tab-order {
+      font-family: sans-serif;
+      font-size: 11px;
+      background: #e4e4e4;
+      border: 1px solid #ccc;
+      padding: 6px 10px;
+      margin-top: 8px;
+    }
+    .tab-order strong { display: block; margin-bottom: 3px; }
+
+    /* ── open questions ── */
+    .questions {
+      font-family: sans-serif;
+      font-size: 12px;
+      background: #fffbe6;
+      border: 1px solid #e6c800;
+      padding: 12px 16px;
+      margin-top: 32px;
+      line-height: 1.7;
+    }
+    .questions h2 { font-size: 13px; margin-bottom: 8px; }
+    .questions ol { padding-left: 20px; }
+  </style>
+</head>
+<body>
+
+<h1>TODO-001 — Wireframes <span class="status-badge">draft</span></h1>
+<p class="meta">Story: TODO-001 &nbsp;|&nbsp; Date: 2026-06-15 &nbsp;|&nbsp; Author: wireframe-architect agent &nbsp;|&nbsp; Awaiting human approval</p>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCREEN 1 — Empty State
+════════════════════════════════════════════════════════════════ -->
+<div class="screen">
+  <div class="screen-title">Screen 1 — Main Layout, Empty State</div>
+  <p class="screen-note">Default state on first load. localStorage empty. No categories (except Uncategorized), no todos, no calendar markers.</p>
+
+  <div class="app-frame">
+    <div class="app-bar">[ TODO ]</div>
+    <div class="pane-row">
+
+      <!-- left -->
+      <div class="pane pane-left">
+        <div class="section-label">Categories</div>
+        <div class="cat-item locked">
+          <span class="cat-name">Uncategorized</span>
+          <span class="cat-count">(0)</span>
+        </div>
+        <div style="margin-top:8px">
+          <span class="btn small">+ Add Category</span>
+        </div>
+
+        <div class="section-label">Filters</div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Status</div>
+          <div class="radio-row"><span class="radio-box checked"></span> All</div>
+          <div class="radio-row"><span class="radio-box"></span> Active</div>
+          <div class="radio-row"><span class="radio-box"></span> Completed</div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Priority</div>
+          <div class="radio-row"><span class="radio-box checked"></span> All</div>
+          <div class="radio-row"><span class="radio-box"></span> High</div>
+          <div class="radio-row"><span class="radio-box"></span> Medium</div>
+          <div class="radio-row"><span class="radio-box"></span> Low</div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Due Date</div>
+          <div class="radio-row"><span class="radio-box checked"></span> All</div>
+          <div class="radio-row"><span class="radio-box"></span> Overdue</div>
+          <div class="radio-row"><span class="radio-box"></span> Due Today</div>
+        </div>
+
+        <div style="margin-top:8px">
+          <span class="btn disabled">Clear Filters</span>
+        </div>
+      </div>
+
+      <!-- center -->
+      <div class="pane pane-center" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;">
+        <div class="empty-state" style="width:100%">
+          No todos yet. Create one to get started.
+        </div>
+        <span class="btn primary">+ New Todo</span>
+      </div>
+
+      <!-- right -->
+      <div class="pane pane-right">
+        <div class="calendar-nav">
+          <span class="btn small">&lt;</span>
+          <span>June 2026</span>
+          <span class="btn small">&gt;</span>
+        </div>
+        <table class="cal-grid">
+          <thead>
+            <tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr>
+          </thead>
+          <tbody>
+            <tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+            <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+            <tr><td>14</td><td class="today">15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+            <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+            <tr><td>28</td><td>29</td><td>30</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <div class="cal-legend">Shaded = today. No markers.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-order">
+    <strong>Tab order</strong>
+    [Skip to content] → Uncategorized (read-only) → Add Category → Status radios → Priority radios → Due Date radios → Clear Filters (disabled/skipped) → New Todo → Cal prev arrow → Cal date cells → Cal next arrow
+  </div>
+  <div class="annotation">
+    <strong>A11y:</strong> "Clear Filters" remains in DOM as <code>aria-disabled="true"</code>; not removed. "Uncategorized" has no rename/delete controls — must not imply interactive affordance via focus ring.
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCREEN 2 — Main Layout with Data
+════════════════════════════════════════════════════════════════ -->
+<div class="screen">
+  <div class="screen-title">Screen 2 — Main Layout with Data</div>
+  <p class="screen-note">Work category selected. Todos visible across categories. Calendar shows date markers. One todo completed, one overdue.</p>
+
+  <div class="app-frame">
+    <div class="app-bar">[ TODO ]</div>
+    <div class="pane-row">
+
+      <!-- left -->
+      <div class="pane pane-left">
+        <div class="section-label">Categories</div>
+        <div class="cat-item selected">
+          <span style="margin-right:4px">&#9658;</span>
+          <span class="cat-name">Work</span>
+          <span class="cat-count">(3)</span>
+          <span class="cat-actions">[r][d]</span>
+        </div>
+        <div class="cat-item">
+          <span style="margin-right:4px">&nbsp;</span>
+          <span class="cat-name">Personal</span>
+          <span class="cat-count">(2)</span>
+          <span class="cat-actions">[r][d]</span>
+        </div>
+        <div class="cat-item locked">
+          <span style="margin-right:4px">&nbsp;</span>
+          <span class="cat-name">Uncategorized</span>
+          <span class="cat-count">(1)</span>
+        </div>
+        <div style="margin-top:8px">
+          <span class="btn small">+ Add Category</span>
+        </div>
+
+        <div class="section-label">Filters</div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Status</div>
+          <div class="radio-row"><span class="radio-box checked"></span> All</div>
+          <div class="radio-row"><span class="radio-box"></span> Active</div>
+          <div class="radio-row"><span class="radio-box"></span> Completed</div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Priority</div>
+          <div class="radio-row"><span class="radio-box checked"></span> All</div>
+          <div class="radio-row"><span class="radio-box"></span> High</div>
+          <div class="radio-row"><span class="radio-box"></span> Medium</div>
+          <div class="radio-row"><span class="radio-box"></span> Low</div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Due Date</div>
+          <div class="radio-row"><span class="radio-box checked"></span> All</div>
+          <div class="radio-row"><span class="radio-box"></span> Overdue</div>
+          <div class="radio-row"><span class="radio-box"></span> Due Today</div>
+        </div>
+
+        <div style="margin-top:8px">
+          <span class="btn">Clear Filters</span>
+        </div>
+      </div>
+
+      <!-- center -->
+      <div class="pane pane-center">
+        <div class="center-chips">
+          <span class="chip">Work <span class="x">x</span></span>
+          <span class="btn small">Clear Filters</span>
+        </div>
+
+        <!-- todo 1 — active, no due date -->
+        <div class="todo-card">
+          <div class="todo-title">
+            <span class="checkbox"></span>
+            Buy oat milk
+          </div>
+          <div class="todo-meta">
+            <span>Priority: Low</span>
+            <span>No due date</span>
+            <span>Cat: Uncategorized</span>
+          </div>
+          <div class="todo-actions">
+            <span class="btn small">[Edit]</span>
+            <span class="btn small destructive">[Del]</span>
+          </div>
+        </div>
+
+        <!-- todo 2 — active, high priority -->
+        <div class="todo-card">
+          <div class="todo-title">
+            <span class="checkbox"></span>
+            Prepare Q3 report
+            <span class="badge high">HIGH</span>
+          </div>
+          <div class="todo-meta">
+            <span>Due: Jul 1, 2026</span>
+            <span>Cat: Work</span>
+          </div>
+          <div class="todo-actions">
+            <span class="btn small">[Edit]</span>
+            <span class="btn small destructive">[Del]</span>
+          </div>
+        </div>
+
+        <!-- todo 3 — completed, overdue -->
+        <div class="todo-card" style="opacity:0.75">
+          <div class="todo-title completed">
+            <span class="checkbox checked"></span>
+            Old report
+          </div>
+          <div class="todo-meta">
+            <span>Priority: Medium</span>
+            <span>Due: Jun 1, 2026 <span class="badge overdue">OVERDUE</span></span>
+            <span>Cat: Work</span>
+          </div>
+          <div class="todo-actions">
+            <span class="btn small">[Edit]</span>
+            <span class="btn small destructive">[Del]</span>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; text-align:center">
+          <span class="btn primary">+ New Todo</span>
+        </div>
+      </div>
+
+      <!-- right -->
+      <div class="pane pane-right">
+        <div class="calendar-nav">
+          <span class="btn small">&lt;</span>
+          <span>June 2026</span>
+          <span class="btn small">&gt;</span>
+        </div>
+        <table class="cal-grid">
+          <thead>
+            <tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr>
+          </thead>
+          <tbody>
+            <tr><td></td><td>1<span class="dot"></span></td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+            <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+            <tr><td>14</td><td class="today">15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20<span class="dot"></span></td></tr>
+            <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25<span class="dot"></span></td><td>26</td><td>27</td></tr>
+            <tr><td>28</td><td>29</td><td>30</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <div class="cal-legend">Shaded = today. Dot = has todos.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tab-order">
+    <strong>Tab order (center pane, per todo card)</strong>
+    Filter chips (x buttons) → Clear Filters → [Card 1: checkbox → Edit → Delete] → [Card 2: checkbox → Edit → Delete] → [Card 3: checkbox → Edit → Delete] → New Todo
+  </div>
+  <div class="annotation">
+    <strong>A11y:</strong> [r]=rename icon button, [d]=delete icon button — must have aria-label="Rename Work" / "Delete Work". Completed todo: strikethrough is visual only; status must also be conveyed via aria-label or visually-hidden text. OVERDUE badge is text, not color-only.
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCREEN 3 — Todo Create / Edit Form (Modal)
+════════════════════════════════════════════════════════════════ -->
+<div class="screen">
+  <div class="screen-title">Screen 3 — Todo Create / Edit Form</div>
+  <p class="screen-note">Modal overlay. Two states: create (blank), edit (pre-filled). Error state shown inline for required field violation.</p>
+
+  <div class="modal-backdrop-note">[ main layout visible behind — dimmed / not interactive ]</div>
+
+  <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start">
+
+    <!-- create state -->
+    <div>
+      <div class="variants-label">Variant A — Create (default / no error)</div>
+      <div class="modal-box">
+        <div class="modal-header">
+          Create Todo
+          <span class="btn small">[X] Close</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Title <span class="req">*</span></label>
+          <input class="form-input" type="text" placeholder="[text input]" disabled />
+          <div class="inline-error hidden">Title is required</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-input form-textarea" disabled placeholder="[textarea — optional]"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-input form-select" disabled>
+            <option>Uncategorized</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Priority</label>
+          <select class="form-input form-select" disabled>
+            <option>None</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Due Date</label>
+          <input class="form-input" type="text" placeholder="YYYY-MM-DD" disabled />
+        </div>
+
+        <div class="modal-actions">
+          <span class="btn">Cancel</span>
+          <span class="btn primary">Save</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- error state -->
+    <div>
+      <div class="variants-label">Variant B — Create with validation error</div>
+      <div class="modal-box">
+        <div class="modal-header">
+          Create Todo
+          <span class="btn small">[X] Close</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Title <span class="req">*</span></label>
+          <input class="form-input error" type="text" placeholder="" disabled />
+          <div class="inline-error">Title is required</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-input form-textarea" disabled></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-input form-select" disabled>
+            <option>Uncategorized</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Priority</label>
+          <select class="form-input form-select" disabled>
+            <option>None</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Due Date</label>
+          <input class="form-input" type="text" placeholder="YYYY-MM-DD" disabled />
+        </div>
+
+        <div class="modal-actions">
+          <span class="btn">Cancel</span>
+          <span class="btn primary">Save</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- edit state -->
+    <div>
+      <div class="variants-label">Variant C — Edit (pre-filled)</div>
+      <div class="modal-box">
+        <div class="modal-header">
+          Edit Todo
+          <span class="btn small">[X] Close</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Title <span class="req">*</span></label>
+          <input class="form-input" type="text" value="Prepare Q3 report" disabled />
+          <div class="inline-error hidden">Title is required</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-input form-textarea" disabled>Include sales figures and projections</textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-input form-select" disabled>
+            <option>Work</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Priority</label>
+          <select class="form-input form-select" disabled>
+            <option>High</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Due Date</label>
+          <input class="form-input" type="text" value="2026-07-01" disabled />
+        </div>
+
+        <div class="modal-actions">
+          <span class="btn">Cancel</span>
+          <span class="btn primary">Save</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tab-order">
+    <strong>Tab order (modal, focus trapped)</strong>
+    Close [X] → Title input → Description textarea → Category select → Priority select → Due Date input → Cancel → Save → (wraps to Close [X])
+  </div>
+  <div class="annotation">
+    <strong>A11y:</strong> role="dialog" aria-modal="true" aria-labelledby="modal-title". Focus enters modal on open; returns to trigger button on close. Error message: role="alert" + aria-describedby on Title input. Labels above inputs — no placeholder-only labeling. Required field: aria-required="true".
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCREEN 4 — Category Delete Confirmation
+════════════════════════════════════════════════════════════════ -->
+<div class="screen">
+  <div class="screen-title">Screen 4 — Category Delete Confirmation Dialog</div>
+  <p class="screen-note">Two variants: category with todos (migration copy) vs. category with no todos.</p>
+
+  <div class="modal-backdrop-note">[ main layout visible behind — dimmed / not interactive ]</div>
+
+  <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start">
+
+    <!-- with todos -->
+    <div>
+      <div class="variants-label">Variant A — Category has todos</div>
+      <div class="modal-box">
+        <div class="modal-header">
+          Delete Category
+          <span class="btn small">[X] Close</span>
+        </div>
+        <div class="warning-text">
+          [!] Deleting 'Home' will move 2 todo(s) to Uncategorized.
+        </div>
+        <div class="warning-sub">This action cannot be undone.</div>
+        <div class="modal-actions">
+          <span class="btn">Cancel</span>
+          <span class="btn destructive">Delete Category</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- no todos -->
+    <div>
+      <div class="variants-label">Variant B — Category has no todos</div>
+      <div class="modal-box">
+        <div class="modal-header">
+          Delete Category
+          <span class="btn small">[X] Close</span>
+        </div>
+        <div class="warning-text">
+          Delete 'Errands'?
+        </div>
+        <div class="warning-sub">This category has no todos. This action cannot be undone.</div>
+        <div class="modal-actions">
+          <span class="btn">Cancel</span>
+          <span class="btn destructive">Delete Category</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tab-order">
+    <strong>Tab order (modal, focus trapped)</strong>
+    Close [X] → Cancel → Delete Category → (wraps to Close [X])
+  </div>
+  <div class="annotation">
+    <strong>A11y:</strong> role="alertdialog" aria-modal="true". Cancel comes before Delete Category in tab order — user encounters safe path first. Warning icon [!] is aria-hidden="true" (text conveys meaning). aria-describedby points to warning paragraph.
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCREEN 5 — Calendar Date Selected
+════════════════════════════════════════════════════════════════ -->
+<div class="screen">
+  <div class="screen-title">Screen 5 — Calendar Date Selected, Center Pane Filtered</div>
+  <p class="screen-note">User clicked Jun 20 on calendar. Center pane filtered to todos due that date. AND logic with other active filters.</p>
+
+  <div class="app-frame">
+    <div class="app-bar">[ TODO ]</div>
+    <div class="pane-row">
+
+      <!-- left -->
+      <div class="pane pane-left">
+        <div class="section-label">Categories</div>
+        <div class="cat-item selected">
+          <span style="margin-right:4px">&#9658;</span>
+          <span class="cat-name">Work</span>
+          <span class="cat-count">(3)</span>
+          <span class="cat-actions">[r][d]</span>
+        </div>
+        <div class="cat-item">
+          <span style="margin-right:4px">&nbsp;</span>
+          <span class="cat-name">Personal</span>
+          <span class="cat-count">(2)</span>
+          <span class="cat-actions">[r][d]</span>
+        </div>
+        <div class="cat-item locked">
+          <span style="margin-right:4px">&nbsp;</span>
+          <span class="cat-name">Uncategorized</span>
+          <span class="cat-count">(1)</span>
+        </div>
+        <div style="margin-top:8px">
+          <span class="btn small">+ Add Category</span>
+        </div>
+
+        <div class="section-label">Filters</div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Status</div>
+          <div class="radio-row"><span class="radio-box checked"></span> All</div>
+          <div class="radio-row"><span class="radio-box"></span> Active</div>
+          <div class="radio-row"><span class="radio-box"></span> Completed</div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Priority</div>
+          <div class="radio-row"><span class="radio-box checked"></span> All</div>
+          <div class="radio-row"><span class="radio-box"></span> High</div>
+          <div class="radio-row"><span class="radio-box"></span> Medium</div>
+          <div class="radio-row"><span class="radio-box"></span> Low</div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Due Date</div>
+          <div class="radio-row"><span class="radio-box checked"></span> All</div>
+          <div class="radio-row"><span class="radio-box"></span> Overdue</div>
+          <div class="radio-row"><span class="radio-box"></span> Due Today</div>
+        </div>
+
+        <div style="margin-top:8px">
+          <span class="btn">Clear Filters</span>
+        </div>
+      </div>
+
+      <!-- center -->
+      <div class="pane pane-center">
+        <div class="center-chips">
+          <span class="chip">Work <span class="x">x</span></span>
+          <span class="chip">Date: Jun 20, 2026 <span class="x">x</span></span>
+          <span class="btn small">Clear Filters</span>
+        </div>
+        <hr class="screen-divider" />
+
+        <!-- Variant A: has todos -->
+        <div class="variants-label">Variant A — todos found for date</div>
+        <div class="todo-card">
+          <div class="todo-title">
+            <span class="checkbox"></span>
+            Dentist
+          </div>
+          <div class="todo-meta">
+            <span>Priority: None</span>
+            <span>Due: Jun 20, 2026</span>
+            <span>Cat: Personal</span>
+          </div>
+          <div class="todo-actions">
+            <span class="btn small">[Edit]</span>
+            <span class="btn small destructive">[Del]</span>
+          </div>
+        </div>
+
+        <hr class="screen-divider" />
+
+        <!-- Variant B: no todos -->
+        <div class="variants-label">Variant B — no todos for date</div>
+        <div class="empty-state">
+          No todos due on Jun 22, 2026.
+        </div>
+
+        <div style="margin-top:16px; text-align:center">
+          <span class="btn primary">+ New Todo</span>
+        </div>
+      </div>
+
+      <!-- right — calendar with selected date -->
+      <div class="pane pane-right">
+        <div class="calendar-nav">
+          <span class="btn small">&lt;</span>
+          <span>June 2026</span>
+          <span class="btn small">&gt;</span>
+        </div>
+        <table class="cal-grid">
+          <thead>
+            <tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr>
+          </thead>
+          <tbody>
+            <tr><td></td><td>1<span class="dot"></span></td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+            <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+            <tr><td>14</td><td class="today">15</td><td>16</td><td>17</td><td>18</td><td>19</td><td class="selected">20<span class="dot"></span></td></tr>
+            <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25<span class="dot"></span></td><td>26</td><td>27</td></tr>
+            <tr><td>28</td><td>29</td><td>30</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <div class="cal-legend">
+          Shaded = today. Outline = selected. Dot = has todos.<br />
+          Click selected date again to deselect.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tab-order">
+    <strong>Tab order</strong>
+    Filter chip "Work" x → Filter chip "Date" x → Clear Filters → todo cards (checkbox → edit → delete) → New Todo → Cal prev → Cal dates → Cal next
+  </div>
+  <div class="annotation">
+    <strong>A11y:</strong> Selected calendar date: aria-pressed="true" or aria-selected="true". Today and selected are visually distinct states — must not rely on identical styling. Date filter chip "x" button: aria-label="Remove date filter Jun 20, 2026". Empty state message is a live region (aria-live="polite") so screen readers announce when the date filter produces no results.
+  </div>
+</div>
+
+
+<!-- open questions -->
+<div class="questions">
+  <h2>Open Questions — Requires Product Confirmation Before Mockup</h2>
+  <ol>
+    <li><strong>Duplicate category name error location:</strong> Where does the inline error appear when "Add Category" input is in the left pane? Assumed below the input field. Wireframe 1b not produced — needs confirmation.</li>
+    <li><strong>Rename category UX:</strong> Inline text-input-in-place in the left pane, or a modal? Scenarios say "clicks rename action" but do not specify. Assumed inline edit. Needs confirmation.</li>
+    <li><strong>Todo delete confirmation:</strong> Is this a dialog (matching category delete pattern) or inline confirmation? Assumed dialog. Needs confirmation.</li>
+    <li><strong>Calendar date filter + month navigation:</strong> If user selects date Jun 20 then navigates to July, does the date filter remain active but the selected cell be absent from view? Needs product decision.</li>
+    <li><strong>"Clear Filters" scope:</strong> Does it clear the calendar date selection? Not covered by any scenario. Needs product decision.</li>
+  </ol>
+</div>
+
+</body>
+</html>

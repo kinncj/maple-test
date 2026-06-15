@@ -1,0 +1,165 @@
+/* AUTO-GENERATED — edit docs/design/identity/tokens.json, not this file */
+/* Source: docs/design/identity/tokens.json (W3C DTCG format) */
+
+:root {
+  /* ─── Brand colors ─────────────────────────────────────────── */
+  --color-brand-primary-light:       #0062CC;
+  --color-brand-primary-dark:        #0A84FF;
+  --color-brand-secondary-light:     #5856D6;
+  --color-brand-secondary-dark:      #7B79F7;
+  --color-brand-accent-light:        #0F7B6C;
+  --color-brand-accent-dark:         #30D5C8;
+
+  /* ─── Semantic colors ──────────────────────────────────────── */
+  --color-semantic-success:          #1A7A34;
+  --color-semantic-warning:          #995C00;
+  --color-semantic-error:            #C0392B;
+  --color-semantic-info:             #0062CC;
+
+  /* ─── Priority label colors ────────────────────────────────── */
+  --color-priority-high-label:       #B91C1C;
+  --color-priority-high-badge-bg:    rgba(185, 28, 28, 0.12);
+  --color-priority-high-badge-border:rgba(185, 28, 28, 0.25);
+  --color-priority-medium-label:     #92400E;
+  --color-priority-medium-badge-bg:  rgba(146, 64, 14, 0.10);
+  --color-priority-medium-badge-border: rgba(146, 64, 14, 0.22);
+  --color-priority-low-label:        #0F5E5E;
+  --color-priority-low-badge-bg:     rgba(15, 94, 94, 0.10);
+  --color-priority-low-badge-border: rgba(15, 94, 94, 0.20);
+
+  /* ─── Neutral scale ────────────────────────────────────────── */
+  --color-neutral-50:                #F9F9FB;
+  --color-neutral-100:               #F2F2F7;
+  --color-neutral-200:               #E5E5EA;
+  --color-neutral-300:               #D1D1D6;
+  --color-neutral-400:               #C7C7CC;
+  --color-neutral-500:               #AEAEB2;
+  --color-neutral-600:               #8E8E93;
+  --color-neutral-700:               #636366;
+  --color-neutral-800:               #3A3A3C;
+  --color-neutral-900:               #1C1C1E;
+
+  /* ─── Surface / background ─────────────────────────────────── */
+  --color-surface-page-bg:           #0D0E2A;
+  --color-surface-page-gradient:     linear-gradient(135deg, #0D0E2A 0%, #1A0B3B 50%, #0D1B3A 100%);
+
+  /* ─── Glass: primary (main card) ───────────────────────────── */
+  --color-surface-glass-primary-bg:          rgba(255, 255, 255, 0.72);
+  --color-surface-glass-primary-border:      rgba(255, 255, 255, 0.35);
+  --color-surface-glass-primary-backdrop:    blur(20px) saturate(180%);
+
+  /* ─── Glass: subtle (nested / list items) ──────────────────── */
+  --color-surface-glass-subtle-bg:           rgba(255, 255, 255, 0.45);
+  --color-surface-glass-subtle-border:       rgba(255, 255, 255, 0.20);
+  --color-surface-glass-subtle-backdrop:     blur(12px) saturate(140%);
+
+  /* ─── Glass: dark (prefers-color-scheme: dark) ─────────────── */
+  --color-surface-glass-dark-bg:             rgba(28, 28, 46, 0.75);
+  --color-surface-glass-dark-border:         rgba(255, 255, 255, 0.12);
+  --color-surface-glass-dark-backdrop:       blur(20px) saturate(160%);
+
+  /* ─── Surface text ─────────────────────────────────────────── */
+  --color-surface-text-primary:              #1C1C1E;
+  --color-surface-text-muted:                #636366;
+  --color-surface-text-completed:            #7C7C80;
+  --color-surface-text-primary-dark:         #F2F2F7;
+  --color-surface-text-muted-dark:           #8E8E93;
+
+  /* ─── Typography: families ─────────────────────────────────── */
+  --typography-font-family-sans:     -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, 'Helvetica Neue', Arial, sans-serif;
+  --typography-font-family-mono:     'SF Mono', 'Fira Code', 'Fira Mono', 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+
+  /* ─── Typography: sizes ────────────────────────────────────── */
+  --typography-font-size-xs:         0.75rem;   /* 12px */
+  --typography-font-size-sm:         0.875rem;  /* 14px */
+  --typography-font-size-md:         1rem;      /* 16px */
+  --typography-font-size-lg:         1.125rem;  /* 18px */
+  --typography-font-size-xl:         1.25rem;   /* 20px */
+  --typography-font-size-2xl:        1.5rem;    /* 24px */
+  --typography-font-size-3xl:        1.875rem;  /* 30px */
+  --typography-font-size-4xl:        2.25rem;   /* 36px */
+
+  /* ─── Typography: weights ──────────────────────────────────── */
+  --typography-font-weight-regular:  400;
+  --typography-font-weight-medium:   500;
+  --typography-font-weight-semibold: 600;
+  --typography-font-weight-bold:     700;
+
+  /* ─── Typography: line heights ─────────────────────────────── */
+  --typography-line-height-xs:       1rem;
+  --typography-line-height-sm:       1.25rem;
+  --typography-line-height-md:       1.5rem;
+  --typography-line-height-lg:       1.75rem;
+  --typography-line-height-xl:       1.75rem;
+  --typography-line-height-2xl:      2rem;
+  --typography-line-height-3xl:      2.25rem;
+  --typography-line-height-4xl:      2.5rem;
+
+  /* ─── Spacing (4px base grid) ──────────────────────────────── */
+  --spacing-1:                       0.25rem;   /*  4px */
+  --spacing-2:                       0.5rem;    /*  8px */
+  --spacing-3:                       0.75rem;   /* 12px */
+  --spacing-4:                       1rem;      /* 16px */
+  --spacing-5:                       1.25rem;   /* 20px */
+  --spacing-6:                       1.5rem;    /* 24px */
+  --spacing-8:                       2rem;      /* 32px */
+  --spacing-10:                      2.5rem;    /* 40px */
+  --spacing-12:                      3rem;      /* 48px */
+  --spacing-16:                      4rem;      /* 64px */
+  --spacing-20:                      5rem;      /* 80px */
+  --spacing-24:                      6rem;      /* 96px */
+
+  /* ─── Border radius ────────────────────────────────────────── */
+  --radius-none:                     0;
+  --radius-sm:                       0.25rem;   /*  4px — inline chips */
+  --radius-md:                       0.5rem;    /*  8px — inputs, buttons */
+  --radius-lg:                       0.75rem;   /* 12px — cards, panels */
+  --radius-xl:                       1rem;      /* 16px — large cards, modals */
+  --radius-2xl:                      1.5rem;    /* 24px — hero glass panels */
+  --radius-full:                     9999px;    /* pill / circular */
+
+  /* ─── Shadows (glass depth layers) ────────────────────────── */
+  --shadow-glass-sm:                 0 2px 8px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --shadow-glass-md:                 0 4px 16px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.40);
+  --shadow-glass-lg:                 0 8px 32px rgba(0, 0, 0, 0.24), 0 4px 12px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --shadow-glass-xl:                 0 16px 48px rgba(0, 0, 0, 0.32), 0 8px 20px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.50);
+  --shadow-focus-ring:               0 0 0 3px rgba(0, 98, 204, 0.45);
+  --shadow-focus-ring-dark:          0 0 0 3px rgba(10, 132, 255, 0.55);
+
+  /* ─── Animation durations ──────────────────────────────────── */
+  --animation-duration-instant:      0ms;
+  --animation-duration-fast:         100ms;
+  --animation-duration-normal:       200ms;
+  --animation-duration-slow:         350ms;
+  --animation-duration-enter:        250ms;
+  --animation-duration-exit:         150ms;
+
+  /* ─── Animation easings ────────────────────────────────────── */
+  --animation-easing-standard:       cubic-bezier(0.4, 0, 0.2, 1);
+  --animation-easing-decelerate:     cubic-bezier(0, 0, 0.2, 1);
+  --animation-easing-accelerate:     cubic-bezier(0.4, 0, 1, 1);
+  --animation-easing-spring:         cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-brand-primary-light:     #0A84FF;
+    --color-surface-text-primary:    #F2F2F7;
+    --color-surface-text-muted:      #8E8E93;
+    --color-surface-glass-primary-bg:     var(--color-surface-glass-dark-bg);
+    --color-surface-glass-primary-border: var(--color-surface-glass-dark-border);
+    --color-surface-glass-primary-backdrop: var(--color-surface-glass-dark-backdrop);
+    --shadow-focus-ring:             var(--shadow-focus-ring-dark);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animation-duration-instant:    0ms;
+    --animation-duration-fast:       0ms;
+    --animation-duration-normal:     0ms;
+    --animation-duration-slow:       0ms;
+    --animation-duration-enter:      0ms;
+    --animation-duration-exit:       0ms;
+  }
+}

@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<!--
+  AUTO-GENERATED MOCKUP — docs/design/mockups/todo-app.mockup.html
+  Story:     TODO-001 — Single-Page TODO Application
+  Wireframe: docs/design/wireframes/todo-app.wireframe.md (status: approved)
+  Tokens:    docs/design/system/tokens.css (inlined below)
+  Stack:     HTML (standalone, no build step)
+  Status:    draft — awaiting human approval
+
+  STATES COVERED:
+    Screen 1  — Empty state (panel toggle via toolbar)
+    Screen 2  — Loaded state with seed data
+    Screen 3  — Todo create modal / edit modal / title-error state
+    Screen 4  — Category delete confirmation (with todos / without todos)
+    Screen 5  — Calendar date selected, filtered center pane / empty date variant
+
+  Open this file directly in a browser or serve from http://127.0.0.1:7800/
+
+  TOKEN USAGE (all values from tokens.css — no raw hex outside :root):
+    --color-surface-page-gradient        → body background
+    --color-surface-glass-primary-*      → pane glass treatment
+    --color-surface-glass-subtle-*       → card/chip glass treatment
+    --color-surface-text-primary         → body copy
+    --color-surface-text-muted           → meta, labels
+    --color-surface-text-completed       → struck title
+    --color-brand-primary-light          → CTA buttons, selected state
+    --color-semantic-error               → validation, destructive actions
+    --color-semantic-warning             → warning icon area
+    --color-priority-high-*              → high priority badge
+    --color-priority-medium-*            → medium priority badge
+    --color-priority-low-*               → low priority badge
+    --shadow-glass-sm/md/lg              → elevation layers
+    --radius-sm/md/lg/xl/2xl/full        → border radii
+    --spacing-*                          → padding, gaps
+    --typography-*                       → font family, sizes, weights
+    --animation-duration-normal          → transitions
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TODO — Mockup (TODO-001)</title>
+  <style>
+    /* ─── Design tokens (from docs/design/system/tokens.css) ───────────── */
+    :root {
+      --color-brand-primary-light:       #0062CC;
+      --color-brand-primary-dark:        #0A84FF;
+      --color-brand-secondary-light:     #5856D6;
+      --color-brand-secondary-dark:      #7B79F7;
+      --color-brand-accent-light:        #0F7B6C;
+      --color-brand-accent-dark:         #30D5C8;
+
+      --color-semantic-success:          #1A7A34;
+      --color-semantic-warning:          #995C00;
+      --color-semantic-error:            #C0392B;
+      --color-semantic-info:             #0062CC;
+
+      --color-priority-high-label:       #B91C1C;
+      --color-priority-high-badge-bg:    rgba(185, 28, 28, 0.12);
+      --color-priority-high-badge-border:rgba(185, 28, 28, 0.25);
+      --color-priority-medium-label:     #92400E;
+      --color-priority-medium-badge-bg:  rgba(146, 64, 14, 0.10);
+      --color-priority-medium-badge-border: rgba(146, 64, 14, 0.22);
+      --color-priority-low-label:        #0F5E5E;
+      --color-priority-low-badge-bg:     rgba(15, 94, 94, 0.10);
+      --color-priority-low-badge-border: rgba(15, 94, 94, 0.20);
+
+      --color-neutral-50:                #F9F9FB;
+      --color-neutral-100:               #F2F2F7;
+      --color-neutral-200:               #E5E5EA;
+      --color-neutral-300:               #D1D1D6;
+      --color-neutral-500:               #AEAEB2;
+      --color-neutral-600:               #8E8E93;
+      --color-neutral-700:               #636366;
+      --color-neutral-800:               #3A3A3C;
+      --color-neutral-900:               #1C1C1E;
+
+      --color-surface-page-bg:           #0D0E2A;
+      --color-surface-page-gradient:     linear-gradient(135deg, #0D0E2A 0%, #1A0B3B 50%, #0D1B3A 100%);
+
+      --color-surface-glass-primary-bg:          rgba(255, 255, 255, 0.72);
+      --color-surface-glass-primary-border:      rgba(255, 255, 255, 0.35);
+      --color-surface-glass-primary-backdrop:    blur(20px) saturate(180%);
+
+      --color-surface-glass-subtle-bg:           rgba(255, 255, 255, 0.45);
+      --color-surface-glass-subtle-border:       rgba(255, 255, 255, 0.20);
+      --color-surface-glass-subtle-backdrop:     blur(12px) saturate(140%);
+
+      --color-surface-glass-dark-bg:             rgba(28, 28, 46, 0.75);
+      --color-surface-glass-dark-border:         rgba(255, 255, 255, 0.12);
+      --color-surface-glass-dark-backdrop:       blur(20px) saturate(160%);
+
+      --color-surface-text-primary:              #1C1C1E;
+      --color-surface-text-muted:                #636366;
+      --color-surface-text-completed:            #7C7C80;
+      --color-surface-text-primary-dark:         #F2F2F7;
+      --color-surface-text-muted-dark:           #8E8E93;
+
+      --typography-font-family-sans:     -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, 'Helvetica Neue', Arial, sans-serif;
+      --typography-font-family-mono:     'SF Mono', 'Fira Code', ui-monospace, 'Courier New', monospace;
+
+      --typography-font-size-xs:         0.75rem;
+      --typography-font-size-sm:         0.875rem;
+      --typography-font-size-md:         1rem;
+      --typography-font-size-lg:         1.125rem;
+      --typography-font-size-xl:         1.25rem;
+      --typography-font-size-2xl:        1.5rem;
+      --typography-font-size-3xl:        1.875rem;
+
+      --typography-font-weight-regular:  400;
+      --typography-font-weight-medium:   500;
+      --typography-font-weight-semibold: 600;
+      --typography-font-weight-bold:     700;
+
+      --typography-line-height-md:       1.5rem;
+
+      --spacing-1:    0.25rem;
+      --spacing-2:    0.5rem;
+      --spacing-3:    0.75rem;
+      --spacing-4:    1rem;
+      --spacing-5:    1.25rem;
+      --spacing-6:    1.5rem;
+      --spacing-8:    2rem;
+      --spacing-10:   2.5rem;
+      --spacing-12:   3rem;
+      --spacing-16:   4rem;
+
+      --radius-none:  0;
+      --radius-sm:    0.25rem;
+      --radius-md:    0.5rem;
+      --radius-lg:    0.75rem;
+      --radius-xl:    1rem;
+      --radius-2xl:   1.5rem;
+      --radius-full:  9999px;
+
+      --shadow-glass-sm:  0 2px 8px rgba(0,0,0,0.12), 0 1px 3px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.35);
+      --shadow-glass-md:  0 4px 16px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.10), inset 0 1px 0 rgba(255,255,255,0.40);
+      --shadow-glass-lg:  0 8px 32px rgba(0,0,0,0.24), 0 4px 12px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.45);
+      --shadow-focus-ring: 0 0 0 3px rgba(0,98,204,0.45);
+
+      --animation-duration-normal: 200ms;
+      --animation-easing-standard: cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ─── Reset / base ───────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--typography-font-family-sans);
+      font-size: var(--typography-font-size-md);
+      color: var(--color-surface-text-primary);
+      background: var(--color-surface-page-gradient);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ─── Glass mixins ───────────────────────────────────────────────────── */
+    .glass-primary {
+      background: var(--color-surface-glass-primary-bg);
+      border: 1px solid var(--color-surface-glass-primary-border);
+      backdrop-filter: var(--color-surface-glass-primary-backdrop);
+      -webkit-backdrop-filter: var(--color-surface-glass-primary-backdrop);
+      box-shadow: var(--shadow-glass-lg);
+      border-radius: var(--radius-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-subtle {
+      background: var(--color-surface-glass-subtle-bg);
+      border: 1px solid var(--color-surface-glass-subtle-border);
+      backdrop-filter: var(--color-surface-glass-subtle-backdrop);
+      -webkit-backdrop-filter: var(--color-surface-glass-subtle-backdrop);
+      box-shadow: var(--shadow-glass-md);
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ─── Layout ─────────────────────────────────────────────────────────── */
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+      padding: var(--spacing-4) var(--spacing-8);
+      background: var(--color-surface-glass-subtle-bg);
+      border-bottom: 1px solid var(--color-surface-glass-subtle-border);
+      backdrop-filter: var(--color-surface-glass-subtle-backdrop);
+      -webkit-backdrop-filter: var(--color-surface-glass-subtle-backdrop);
+      position: relative;
+      z-index: 10;
+    }
+
+    .app-header h1 {
+      font-size: var(--typography-font-size-2xl);
+      font-weight: var(--typography-font-weight-bold);
+      letter-spacing: -0.02em;
+      color: var(--color-surface-text-primary);
+    }
+
+    .pane-layout {
+      display: flex;
+      flex: 1;
+      gap: var(--spacing-4);
+      padding: var(--spacing-6);
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Background decorative blobs ── */
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+    }
+    .blob-violet {
+      top: -20%; left: -10%;
+      width: 60vw; height: 60vw;
+      background: radial-gradient(circle, rgba(88,86,214,0.25) 0%, transparent 70%);
+    }
+    .blob-blue {
+      bottom: -15%; right: -10%;
+      width: 50vw; height: 50vw;
+      background: radial-gradient(circle, rgba(10,132,255,0.20) 0%, transparent 70%);
+    }
+
+    /* ─── Left pane ─────────────────────────────────────────────────────── */
+    .left-pane {
+      width: 220px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      padding: var(--spacing-4);
+      overflow-y: auto;
+    }
+
+    .pane-section-label {
+      font-size: var(--typography-font-size-xs);
+      font-weight: var(--typography-font-weight-semibold);
+      color: var(--color-surface-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--spacing-2);
+    }
+
+    .pane-divider {
+      border: none;
+      border-top: 1px solid var(--color-surface-glass-subtle-border);
+      margin-bottom: var(--spacing-3);
+    }
+
+    .category-list {
+      list-style: none;
+      margin-bottom: var(--spacing-3);
+    }
+
+    .category-item {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-bottom: var(--spacing-1);
+    }
+
+    .category-btn {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: var(--spacing-1) var(--spacing-2);
+      font-size: var(--typography-font-size-sm);
+      color: var(--color-surface-text-primary);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: background var(--animation-duration-normal) var(--animation-easing-standard);
+    }
+    .category-btn:hover { background: var(--color-surface-glass-subtle-bg); }
+    .category-btn.selected {
+      background: var(--color-brand-primary-light);
+      color: #fff;
+    }
+    .category-btn .cat-count {
+      font-size: var(--typography-font-size-xs);
+      opacity: 0.75;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: var(--spacing-1);
+      border-radius: var(--radius-sm);
+      color: var(--color-surface-text-muted);
+      font-size: 11px;
+      line-height: 1;
+      font-family: inherit;
+      transition: color var(--animation-duration-normal);
+    }
+    .icon-btn:hover { color: var(--color-surface-text-primary); }
+    .icon-btn.danger { color: var(--color-semantic-error); }
+    .icon-btn.danger:hover { opacity: 0.75; }
+
+    .add-cat-btn {
+      width: 100%;
+      background: var(--color-surface-glass-subtle-bg);
+      border: 1px solid var(--color-surface-glass-subtle-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-1) var(--spacing-2);
+      font-size: var(--typography-font-size-xs);
+      color: var(--color-brand-primary-light);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      margin-top: var(--spacing-2);
+    }
+
+    /* ─── Filter radio groups ────────────────────────────────────────────── */
+    .filter-section { margin-top: var(--spacing-4); }
+
+    fieldset { border: none; padding: 0; margin-bottom: var(--spacing-4); }
+    legend {
+      font-size: var(--typography-font-size-xs);
+      font-weight: var(--typography-font-weight-semibold);
+      color: var(--color-surface-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--spacing-2);
+    }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      font-size: var(--typography-font-size-sm);
+      color: var(--color-surface-text-primary);
+      margin-bottom: var(--spacing-1);
+      cursor: pointer;
+    }
+    .radio-option input[type=radio] {
+      accent-color: var(--color-brand-primary-light);
+      cursor: pointer;
+    }
+
+    .clear-filters-btn {
+      width: 100%;
+      background: var(--color-surface-glass-subtle-bg);
+      border: 1px solid var(--color-surface-glass-subtle-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-2) var(--spacing-4);
+      font-size: var(--typography-font-size-xs);
+      color: var(--color-surface-text-primary);
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity var(--animation-duration-normal);
+    }
+    .clear-filters-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    /* ─── Center pane ────────────────────────────────────────────────────── */
+    .center-pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: var(--spacing-6);
+      overflow-y: auto;
+      min-width: 0;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-2);
+      align-items: center;
+      margin-bottom: var(--spacing-4);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-1);
+      background: var(--color-surface-glass-subtle-bg);
+      border: 1px solid var(--color-brand-primary-light);
+      border-radius: var(--radius-full);
+      padding: 2px var(--spacing-3);
+      font-size: var(--typography-font-size-xs);
+      font-weight: var(--typography-font-weight-medium);
+      color: var(--color-brand-primary-light);
+    }
+    .chip button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--color-brand-primary-light);
+      font-size: 10px;
+      line-height: 1;
+      padding: 0 0 0 2px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--color-surface-text-muted);
+      margin-top: var(--spacing-16);
+      font-size: var(--typography-font-size-md);
+    }
+
+    /* ─── Todo card ──────────────────────────────────────────────────────── */
+    .todo-card {
+      padding: var(--spacing-4);
+      margin-bottom: var(--spacing-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+    }
+
+    .todo-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-3);
+    }
+
+    .todo-title-row input[type=checkbox] {
+      margin-top: 3px;
+      accent-color: var(--color-brand-primary-light);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .todo-title {
+      font-size: var(--typography-font-size-md);
+      font-weight: var(--typography-font-weight-medium);
+      color: var(--color-surface-text-primary);
+      flex: 1;
+    }
+    .todo-title.completed {
+      text-decoration: line-through;
+      color: var(--color-surface-text-completed);
+    }
+
+    .todo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacing-2);
+      padding-left: calc(var(--spacing-3) + 16px);
+      font-size: var(--typography-font-size-xs);
+      color: var(--color-surface-text-muted);
+    }
+
+    .todo-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--spacing-2);
+    }
+
+    /* ─── Priority badges ────────────────────────────────────────────────── */
+    .badge {
+      display: inline-block;
+      font-size: var(--typography-font-size-xs);
+      font-weight: var(--typography-font-weight-semibold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      padding: 1px var(--spacing-2);
+      box-shadow: var(--shadow-glass-sm);
+    }
+    .badge-high {
+      background: var(--color-priority-high-badge-bg);
+      border: 1px solid var(--color-priority-high-badge-border);
+      color: var(--color-priority-high-label);
+    }
+    .badge-medium {
+      background: var(--color-priority-medium-badge-bg);
+      border: 1px solid var(--color-priority-medium-badge-border);
+      color: var(--color-priority-medium-label);
+    }
+    .badge-low {
+      background: var(--color-priority-low-badge-bg);
+      border: 1px solid var(--color-priority-low-badge-border);
+      color: var(--color-priority-low-label);
+    }
+    .badge-overdue {
+      color: var(--color-semantic-error);
+      border: 1px solid var(--color-semantic-error);
+      border-radius: var(--radius-sm);
+      padding: 1px var(--spacing-2);
+      font-size: var(--typography-font-size-xs);
+      font-weight: var(--typography-font-weight-semibold);
+      margin-left: var(--spacing-2);
+    }
+
+    /* ─── New Todo CTA ───────────────────────────────────────────────────── */
+    .new-todo-area {
+      display: flex;
+      justify-content: center;
+      margin-top: var(--spacing-6);
+    }
+
+    .btn-primary {
+      background: var(--color-brand-primary-light);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: var(--spacing-3) var(--spacing-8);
+      font-size: var(--typography-font-size-md);
+      font-weight: var(--typography-font-weight-semibold);
+      cursor: pointer;
+      box-shadow: var(--shadow-glass-sm);
+      font-family: inherit;
+      transition: box-shadow var(--animation-duration-normal) var(--animation-easing-standard);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-glass-md); }
+
+    .btn-ghost {
+      background: var(--color-surface-glass-subtle-bg);
+      color: var(--color-surface-text-primary);
+      border: 1px solid var(--color-surface-glass-subtle-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-2) var(--spacing-6);
+      font-size: var(--typography-font-size-sm);
+      font-weight: var(--typography-font-weight-medium);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-danger {
+      background: var(--color-semantic-error);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: var(--spacing-2) var(--spacing-6);
+      font-size: var(--typography-font-size-sm);
+      font-weight: var(--typography-font-weight-semibold);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* ─── Right pane / Calendar ─────────────────────────────────────────── */
+    .right-pane {
+      width: 280px;
+      flex-shrink: 0;
+      overflow-y: auto;
+    }
+
+    .calendar-inner { padding: var(--spacing-4); }
+
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-3);
+    }
+    .cal-nav-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: var(--typography-font-size-lg);
+      color: var(--color-surface-text-muted);
+      line-height: 1;
+      padding: var(--spacing-1);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+    }
+    .cal-nav-btn:hover { color: var(--color-surface-text-primary); }
+    .cal-month-label {
+      font-size: var(--typography-font-size-sm);
+      font-weight: var(--typography-font-weight-semibold);
+    }
+
+    .cal-grid {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .cal-grid th {
+      text-align: center;
+      font-size: var(--typography-font-size-xs);
+      font-weight: var(--typography-font-weight-medium);
+      color: var(--color-surface-text-muted);
+      padding-bottom: var(--spacing-1);
+    }
+    .cal-grid td { text-align: center; padding: 2px 0; }
+
+    .cal-day {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-full);
+      border: none;
+      font-size: var(--typography-font-size-xs);
+      cursor: pointer;
+      background: transparent;
+      color: var(--color-surface-text-primary);
+      font-family: inherit;
+      transition: background var(--animation-duration-normal) var(--animation-easing-standard);
+    }
+    .cal-day:hover { background: var(--color-surface-glass-subtle-bg); }
+    .cal-day.today {
+      border: 1px solid var(--color-brand-primary-light);
+      color: var(--color-brand-primary-light);
+      font-weight: var(--typography-font-weight-bold);
+    }
+    .cal-day.selected {
+      background: var(--color-brand-primary-light);
+      color: #fff;
+      font-weight: var(--typography-font-weight-bold);
+      border: none;
+    }
+    .cal-dot {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: var(--radius-full);
+      background: var(--color-brand-primary-light);
+    }
+    .cal-legend {
+      margin-top: var(--spacing-3);
+      font-size: var(--typography-font-size-xs);
+      color: var(--color-surface-text-muted);
+    }
+
+    /* ─── Modal overlay ──────────────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 14, 42, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+    .modal-overlay.hidden { display: none; }
+
+    .modal-box {
+      width: 480px;
+      max-width: 90vw;
+      padding: var(--spacing-8);
+    }
+    .modal-box.sm { width: 420px; }
+    .modal-box.xs { width: 400px; }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-6);
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: var(--typography-font-size-xl);
+      font-weight: var(--typography-font-weight-bold);
+    }
+
+    .form-field { margin-bottom: var(--spacing-4); }
+    .form-field label {
+      display: block;
+      font-size: var(--typography-font-size-sm);
+      font-weight: var(--typography-font-weight-medium);
+      margin-bottom: var(--spacing-1);
+    }
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      width: 100%;
+      background: var(--color-surface-glass-subtle-bg);
+      border: 1px solid var(--color-surface-glass-subtle-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-2) var(--spacing-3);
+      font-size: var(--typography-font-size-sm);
+      color: var(--color-surface-text-primary);
+      font-family: inherit;
+      outline: none;
+    }
+    .form-field textarea { resize: vertical; line-height: var(--typography-line-height-md); }
+    .form-field input.error-border { border-color: var(--color-semantic-error); }
+    .field-error {
+      font-size: var(--typography-font-size-xs);
+      color: var(--color-semantic-error);
+      margin-top: var(--spacing-1);
+      display: none;
+    }
+    .field-error.visible { display: block; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--spacing-3);
+      margin-top: var(--spacing-6);
+    }
+
+    /* ─── Toast ──────────────────────────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: var(--spacing-6);
+      right: var(--spacing-6);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+      padding: var(--spacing-4) var(--spacing-6);
+      max-width: 360px;
+      font-size: var(--typography-font-size-sm);
+      border-left: 4px solid var(--color-semantic-error);
+    }
+    .toast.hidden { display: none; }
+    .toast button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--color-surface-text-muted);
+      font-size: var(--typography-font-size-sm);
+      line-height: 1;
+    }
+
+    /* ─── State-preview toolbar (mockup demo controls) ────────────────────
+       Not part of the production component — mockup navigation only         */
+    .demo-toolbar {
+      position: fixed;
+      top: 8px;
+      right: 12px;
+      z-index: 500;
+      display: flex;
+      gap: 6px;
+      background: rgba(0,0,0,0.65);
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+    }
+    .demo-btn {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #F2F2F7;
+      border-radius: var(--radius-sm);
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: var(--typography-font-family-sans);
+    }
+    .demo-btn.active { background: var(--color-brand-primary-light); border-color: var(--color-brand-primary-light); }
+  </style>
+</head>
+<body>
+
+<!-- ── Background decorative blobs (aria-hidden) ─────────────────────────── -->
+<div class="bg-blobs" aria-hidden="true">
+  <div class="blob blob-violet"></div>
+  <div class="blob blob-blue"></div>
+</div>
+
+<!-- ── Demo toolbar (mockup-only navigation — not part of production UI) ──── -->
+<div class="demo-toolbar" aria-label="Mockup state controls (not production UI)">
+  <button class="demo-btn active" onclick="showScreen('screen-data')">Screen 2: Data</button>
+  <button class="demo-btn" onclick="showScreen('screen-empty')">Screen 1: Empty</button>
+  <button class="demo-btn" onclick="showModal('modal-todo-create')">Screen 3: Create Todo</button>
+  <button class="demo-btn" onclick="showModal('modal-todo-error')">Screen 3: Error</button>
+  <button class="demo-btn" onclick="showModal('modal-cat-delete-todos')">Screen 4: Cat Del (todos)</button>
+  <button class="demo-btn" onclick="showModal('modal-cat-delete-empty')">Screen 4: Cat Del (empty)</button>
+  <button class="demo-btn" onclick="showModal('modal-todo-delete')">Todo Delete</button>
+  <button class="demo-btn" onclick="toggleDateFilter()">Screen 5: Date Filter</button>
+  <button class="demo-btn" onclick="showToast()">Toast</button>
+</div>
+
+<!-- ── App header ─────────────────────────────────────────────────────────── -->
+<header class="app-header">
+  <a href="#main-content" class="skip-link" style="position:absolute;top:-40px;left:0;background:var(--color-brand-primary-light);color:#fff;padding:var(--spacing-2) var(--spacing-4);border-radius:var(--radius-md);font-size:var(--typography-font-size-sm);z-index:1000;transition:top 0.1s;"
+     onfocus="this.style.top='8px'" onblur="this.style.top='-40px'">Skip to content</a>
+  <h1>TODO</h1>
+</header>
+
+<!-- ── 3-pane layout ──────────────────────────────────────────────────────── -->
+<main id="main-content" class="pane-layout">
+
+  <!-- Left pane -->
+  <aside class="left-pane glass-primary" aria-label="Categories and filters">
+
+    <div style="margin-bottom:var(--spacing-6)">
+      <p class="pane-section-label">Categories</p>
+      <hr class="pane-divider" />
+
+      <ul class="category-list" role="listbox" aria-label="Category filter">
+        <!-- Uncategorized — fixed, no rename/delete -->
+        <li class="category-item">
+          <button class="category-btn" role="option" aria-selected="false" onclick="toggleCategory(this,'uncategorized')">
+            <span>Uncategorized</span>
+            <span class="cat-count" id="cat-count-uncategorized">(1)</span>
+          </button>
+          <!-- Uncategorized: no rename/delete icons (interaction decision #6) -->
+        </li>
+        <li class="category-item">
+          <button class="category-btn" role="option" aria-selected="false" onclick="toggleCategory(this,'work')">
+            <span>Work</span>
+            <span class="cat-count">(3)</span>
+          </button>
+          <button class="icon-btn" aria-label="Rename Work" title="Rename" onclick="startRename(this,'work','Work')">✎</button>
+          <button class="icon-btn danger" aria-label="Delete Work" title="Delete" onclick="showModal('modal-cat-delete-todos')">✕</button>
+        </li>
+        <li class="category-item">
+          <button class="category-btn" role="option" aria-selected="false" onclick="toggleCategory(this,'personal')">
+            <span>Personal</span>
+            <span class="cat-count">(2)</span>
+          </button>
+          <button class="icon-btn" aria-label="Rename Personal" title="Rename" onclick="startRename(this,'personal','Personal')">✎</button>
+          <button class="icon-btn danger" aria-label="Delete Personal" title="Delete" onclick="showModal('modal-cat-delete-empty')">✕</button>
+        </li>
+      </ul>
+
+      <!-- Inline rename input (hidden by default) -->
+      <input id="rename-input" type="text" placeholder="Category name…" aria-label="Rename category"
+             style="display:none;width:100%;background:var(--color-surface-glass-subtle-bg);border:1px solid var(--color-surface-glass-subtle-border);border-radius:var(--radius-md);padding:var(--spacing-1) var(--spacing-2);font-size:var(--typography-font-size-sm);color:var(--color-surface-text-primary);font-family:inherit;"
+             onkeydown="if(event.key==='Enter'||event.key==='Escape')this.style.display='none'" />
+
+      <!-- Add category -->
+      <div id="add-cat-area" style="margin-top:var(--spacing-2)">
+        <button class="add-cat-btn" onclick="toggleAddCat()">+ Add Category</button>
+      </div>
+      <input id="new-cat-input" type="text" placeholder="Category name…" aria-label="New category name"
+             style="display:none;width:100%;background:var(--color-surface-glass-subtle-bg);border:1px solid var(--color-surface-glass-subtle-border);border-radius:var(--radius-md);padding:var(--spacing-1) var(--spacing-2);font-size:var(--typography-font-size-sm);color:var(--color-surface-text-primary);font-family:inherit;margin-top:var(--spacing-2);"
+             onkeydown="if(event.key==='Enter'){tryAddCategory()}if(event.key==='Escape'){this.style.display='none';document.getElementById('add-cat-area').style.display=''}" />
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-section">
+      <p class="pane-section-label">Filters</p>
+      <hr class="pane-divider" />
+
+      <fieldset>
+        <legend>Status</legend>
+        <label class="radio-option"><input type="radio" name="status" value="all" checked onchange="applyFilter()"> All</label>
+        <label class="radio-option"><input type="radio" name="status" value="active" onchange="applyFilter()"> Active</label>
+        <label class="radio-option"><input type="radio" name="status" value="completed" onchange="applyFilter()"> Completed</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Priority</legend>
+        <label class="radio-option"><input type="radio" name="priority" value="all" checked onchange="applyFilter()"> All</label>
+        <label class="radio-option"><input type="radio" name="priority" value="high" onchange="applyFilter()"> High</label>
+        <label class="radio-option"><input type="radio" name="priority" value="medium" onchange="applyFilter()"> Medium</label>
+        <label class="radio-option"><input type="radio" name="priority" value="low" onchange="applyFilter()"> Low</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Due Date</legend>
+        <label class="radio-option"><input type="radio" name="duedate" value="all" checked onchange="applyFilter()"> All</label>
+        <label class="radio-option"><input type="radio" name="duedate" value="overdue" onchange="applyFilter()"> Overdue</label>
+        <label class="radio-option"><input type="radio" name="duedate" value="today" onchange="applyFilter()"> Due Today</label>
+      </fieldset>
+
+      <button class="clear-filters-btn" id="clear-filters-btn" disabled aria-disabled="true" onclick="clearFilters()">Clear Filters</button>
+    </div>
+  </aside>
+
+  <!-- Center pane -->
+  <section class="center-pane glass-primary" aria-label="Todo list">
+
+    <!-- Filter chips (visible when filters active) -->
+    <div class="filter-chips" id="filter-chips" style="display:none">
+      <span class="chip" id="chip-category" style="display:none">
+        Category: Work
+        <button onclick="clearCategoryFilter()" aria-label="Remove category filter">✕</button>
+      </span>
+      <span class="chip" id="chip-date" style="display:none">
+        Date: <span id="chip-date-label">Jun 20, 2026</span>
+        <button onclick="clearDateFilter()" aria-label="Remove date filter">✕</button>
+      </span>
+      <button class="btn-ghost" style="font-size:var(--typography-font-size-xs);padding:2px var(--spacing-3)" onclick="clearFilters()">Clear Filters</button>
+    </div>
+    <div id="chips-divider" style="display:none;border-top:1px solid var(--color-surface-glass-subtle-border);margin-bottom:var(--spacing-4)"></div>
+
+    <!-- Todo list — Screen 2 (loaded state) -->
+    <div id="screen-data">
+
+      <!-- Card 1 — Completed, Low priority, no due date -->
+      <div class="todo-card glass-subtle">
+        <div class="todo-title-row">
+          <input type="checkbox" checked aria-label='Mark "Buy oat milk" as active' onchange="this.parentElement.parentElement.querySelector('.todo-title').classList.toggle('completed',this.checked)">
+          <span class="todo-title completed">Buy oat milk</span>
+        </div>
+        <div class="todo-meta">
+          <span class="badge badge-low">low</span>
+          <span>No due date</span>
+          <span>Category: Uncategorized</span>
+        </div>
+        <div class="todo-actions">
+          <button class="icon-btn" aria-label='Edit "Buy oat milk"' onclick="showModal('modal-todo-edit')" style="font-size:var(--typography-font-size-xs)">✎ Edit</button>
+          <button class="icon-btn danger" aria-label='Delete "Buy oat milk"' onclick="showModal('modal-todo-delete')" style="font-size:var(--typography-font-size-xs)">✕ Delete</button>
+        </div>
+      </div>
+
+      <!-- Card 2 — Active, High priority, future due date -->
+      <div class="todo-card glass-subtle">
+        <div class="todo-title-row">
+          <input type="checkbox" aria-label='Mark "Prepare Q3 report" as complete' onchange="this.parentElement.parentElement.querySelector('.todo-title').classList.toggle('completed',this.checked)">
+          <span class="todo-title">Prepare Q3 report</span>
+        </div>
+        <div class="todo-meta">
+          <span class="badge badge-high">HIGH !</span>
+          <span>Due: Jul 1, 2026</span>
+          <span>Category: Work</span>
+        </div>
+        <div class="todo-actions">
+          <button class="icon-btn" aria-label='Edit "Prepare Q3 report"' onclick="showModal('modal-todo-edit')" style="font-size:var(--typography-font-size-xs)">✎ Edit</button>
+          <button class="icon-btn danger" aria-label='Delete "Prepare Q3 report"' onclick="showModal('modal-todo-delete')" style="font-size:var(--typography-font-size-xs)">✕ Delete</button>
+        </div>
+      </div>
+
+      <!-- Card 3 — Completed, Medium priority, overdue -->
+      <div class="todo-card glass-subtle">
+        <div class="todo-title-row">
+          <input type="checkbox" checked aria-label='Mark "Old report" as active' onchange="this.parentElement.parentElement.querySelector('.todo-title').classList.toggle('completed',this.checked)">
+          <span class="todo-title completed">Old report</span>
+        </div>
+        <div class="todo-meta">
+          <span class="badge badge-medium">medium</span>
+          <span>Due: Jun 1, 2026 <span class="badge-overdue">OVERDUE</span></span>
+          <span>Category: Work</span>
+        </div>
+        <div class="todo-actions">
+          <button class="icon-btn" aria-label='Edit "Old report"' onclick="showModal('modal-todo-edit')" style="font-size:var(--typography-font-size-xs)">✎ Edit</button>
+          <button class="icon-btn danger" aria-label='Delete "Old report"' onclick="showModal('modal-todo-delete')" style="font-size:var(--typography-font-size-xs)">✕ Delete</button>
+        </div>
+      </div>
+
+      <!-- Card 4 — Active, no priority, future due date -->
+      <div class="todo-card glass-subtle">
+        <div class="todo-title-row">
+          <input type="checkbox" aria-label='Mark "Dentist appointment" as complete' onchange="this.parentElement.parentElement.querySelector('.todo-title').classList.toggle('completed',this.checked)">
+          <span class="todo-title">Dentist appointment</span>
+        </div>
+        <div class="todo-meta">
+          <span>Due: Jun 20, 2026</span>
+          <span>Category: Personal</span>
+        </div>
+        <div class="todo-actions">
+          <button class="icon-btn" aria-label='Edit "Dentist appointment"' onclick="showModal('modal-todo-edit')" style="font-size:var(--typography-font-size-xs)">✎ Edit</button>
+          <button class="icon-btn danger" aria-label='Delete "Dentist appointment"' onclick="showModal('modal-todo-delete')" style="font-size:var(--typography-font-size-xs)">✕ Delete</button>
+        </div>
+      </div>
+
+      <!-- Card 5 — Active, Medium, future due -->
+      <div class="todo-card glass-subtle">
+        <div class="todo-title-row">
+          <input type="checkbox" aria-label='Mark "Review project proposal" as complete' onchange="this.parentElement.parentElement.querySelector('.todo-title').classList.toggle('completed',this.checked)">
+          <span class="todo-title">Review project proposal</span>
+        </div>
+        <div class="todo-meta">
+          <span class="badge badge-medium">medium</span>
+          <span>Due: Jun 25, 2026</span>
+          <span>Category: Work</span>
+        </div>
+        <div class="todo-actions">
+          <button class="icon-btn" aria-label='Edit "Review project proposal"' onclick="showModal('modal-todo-edit')" style="font-size:var(--typography-font-size-xs)">✎ Edit</button>
+          <button class="icon-btn danger" aria-label='Delete "Review project proposal"' onclick="showModal('modal-todo-delete')" style="font-size:var(--typography-font-size-xs)">✕ Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 1 — Empty state -->
+    <div id="screen-empty" style="display:none">
+      <p class="empty-state">No todos yet. Create one to get started.</p>
+    </div>
+
+    <!-- Screen 5 — Date filter empty variant -->
+    <p id="date-empty-state" class="empty-state" style="display:none">No todos due on Jun 22, 2026.</p>
+
+    <!-- New Todo CTA -->
+    <div class="new-todo-area">
+      <button class="btn-primary" onclick="showModal('modal-todo-create')">+ New Todo</button>
+    </div>
+  </section>
+
+  <!-- Right pane — Calendar -->
+  <aside class="right-pane glass-primary" aria-label="Calendar">
+    <div class="calendar-inner">
+      <!-- Month navigation -->
+      <div class="cal-nav">
+        <button class="cal-nav-btn" aria-label="Previous month" onclick="calPrev()">‹</button>
+        <span class="cal-month-label" id="cal-label">June 2026</span>
+        <button class="cal-nav-btn" aria-label="Next month" onclick="calNext()">›</button>
+      </div>
+
+      <!-- Calendar grid -->
+      <table class="cal-grid" role="grid" aria-label="Calendar">
+        <thead>
+          <tr>
+            <th scope="col" abbr="Sunday">Su</th>
+            <th scope="col" abbr="Monday">Mo</th>
+            <th scope="col" abbr="Tuesday">Tu</th>
+            <th scope="col" abbr="Wednesday">We</th>
+            <th scope="col" abbr="Thursday">Th</th>
+            <th scope="col" abbr="Friday">Fr</th>
+            <th scope="col" abbr="Saturday">Sa</th>
+          </tr>
+        </thead>
+        <tbody id="cal-body"></tbody>
+      </table>
+
+      <div class="cal-legend">• = todo due</div>
+    </div>
+  </aside>
+</main>
+
+<!-- ── Modals ──────────────────────────────────────────────────────────────── -->
+
+<!-- Screen 3 — Create Todo -->
+<div id="modal-todo-create" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="create-modal-title">
+  <div class="modal-box glass-primary">
+    <div class="modal-header">
+      <h2 id="create-modal-title">Create Todo</h2>
+      <button class="icon-btn" onclick="closeModal('modal-todo-create')" aria-label="Close dialog">✕</button>
+    </div>
+    <div class="form-field">
+      <label for="create-title">Title <span aria-hidden="true" style="color:var(--color-semantic-error)">*</span></label>
+      <input id="create-title" type="text" placeholder="What needs to be done?" aria-required="true" />
+    </div>
+    <div class="form-field">
+      <label for="create-desc">Description</label>
+      <textarea id="create-desc" rows="3" placeholder="Optional details…"></textarea>
+    </div>
+    <div class="form-field">
+      <label for="create-cat">Category</label>
+      <select id="create-cat">
+        <option value="uncategorized">Uncategorized</option>
+        <option value="work">Work</option>
+        <option value="personal">Personal</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="create-priority">Priority</label>
+      <select id="create-priority">
+        <option value="none">None</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="create-due">Due Date</label>
+      <input id="create-due" type="date" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal('modal-todo-create')">Cancel</button>
+      <button class="btn-primary" onclick="closeModal('modal-todo-create')">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Screen 3 — Create Todo (error state — title empty on Save) -->
+<div id="modal-todo-error" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="error-modal-title">
+  <div class="modal-box glass-primary">
+    <div class="modal-header">
+      <h2 id="error-modal-title">Create Todo</h2>
+      <button class="icon-btn" onclick="closeModal('modal-todo-error')" aria-label="Close dialog">✕</button>
+    </div>
+    <div class="form-field">
+      <label for="error-title">Title <span aria-hidden="true" style="color:var(--color-semantic-error)">*</span></label>
+      <input id="error-title" type="text" class="error-border" aria-required="true" aria-describedby="error-title-msg" />
+      <!-- Error message — role=alert fires on appearance -->
+      <p class="field-error visible" id="error-title-msg" role="alert">Title is required</p>
+    </div>
+    <div class="form-field">
+      <label for="error-desc">Description</label>
+      <textarea id="error-desc" rows="3" placeholder="Optional details…"></textarea>
+    </div>
+    <div class="form-field">
+      <label for="error-cat">Category</label>
+      <select id="error-cat">
+        <option value="uncategorized">Uncategorized</option>
+        <option value="work">Work</option>
+        <option value="personal">Personal</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="error-priority">Priority</label>
+      <select id="error-priority">
+        <option value="none">None</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="error-due">Due Date</label>
+      <input id="error-due" type="date" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal('modal-todo-error')">Cancel</button>
+      <button class="btn-primary">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Screen 3 — Edit Todo (prefilled) -->
+<div id="modal-todo-edit" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+  <div class="modal-box glass-primary">
+    <div class="modal-header">
+      <h2 id="edit-modal-title">Edit Todo</h2>
+      <button class="icon-btn" onclick="closeModal('modal-todo-edit')" aria-label="Close dialog">✕</button>
+    </div>
+    <div class="form-field">
+      <label for="edit-title">Title <span aria-hidden="true" style="color:var(--color-semantic-error)">*</span></label>
+      <input id="edit-title" type="text" value="Buy oat milk" aria-required="true" />
+    </div>
+    <div class="form-field">
+      <label for="edit-desc">Description</label>
+      <textarea id="edit-desc" rows="3"></textarea>
+    </div>
+    <div class="form-field">
+      <label for="edit-cat">Category</label>
+      <select id="edit-cat">
+        <option value="uncategorized" selected>Uncategorized</option>
+        <option value="work">Work</option>
+        <option value="personal">Personal</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="edit-priority">Priority</label>
+      <select id="edit-priority">
+        <option value="none">None</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low" selected>Low</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="edit-due">Due Date</label>
+      <input id="edit-due" type="date" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal('modal-todo-edit')">Cancel</button>
+      <button class="btn-primary" onclick="closeModal('modal-todo-edit')">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Screen 4 — Category Delete (with todos) -->
+<div id="modal-cat-delete-todos" class="modal-overlay hidden" role="alertdialog" aria-modal="true"
+     aria-labelledby="cat-del-todos-title" aria-describedby="cat-del-todos-desc">
+  <div class="modal-box sm glass-primary">
+    <div class="modal-header">
+      <h2 id="cat-del-todos-title">Delete Category</h2>
+      <button class="icon-btn" onclick="closeModal('modal-cat-delete-todos')" aria-label="Close dialog">✕</button>
+    </div>
+    <div id="cat-del-todos-desc" style="margin-bottom:var(--spacing-8)">
+      <div style="font-size:2rem;margin-bottom:var(--spacing-3);line-height:1" aria-hidden="true">⚠️</div>
+      <p style="margin-bottom:var(--spacing-2);font-size:var(--typography-font-size-md)">
+        Deleting <strong>'Work'</strong> will move 3 todo(s) to Uncategorized.
+      </p>
+      <p style="font-size:var(--typography-font-size-sm);color:var(--color-surface-text-muted)">
+        This action cannot be undone.
+      </p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal('modal-cat-delete-todos')">Cancel</button>
+      <button class="btn-danger" onclick="closeModal('modal-cat-delete-todos')">Delete Category</button>
+    </div>
+  </div>
+</div>
+
+<!-- Screen 4 — Category Delete (no todos) -->
+<div id="modal-cat-delete-empty" class="modal-overlay hidden" role="alertdialog" aria-modal="true"
+     aria-labelledby="cat-del-empty-title" aria-describedby="cat-del-empty-desc">
+  <div class="modal-box sm glass-primary">
+    <div class="modal-header">
+      <h2 id="cat-del-empty-title">Delete Category</h2>
+      <button class="icon-btn" onclick="closeModal('modal-cat-delete-empty')" aria-label="Close dialog">✕</button>
+    </div>
+    <div id="cat-del-empty-desc" style="margin-bottom:var(--spacing-8)">
+      <p style="margin-bottom:var(--spacing-2);font-size:var(--typography-font-size-md)">
+        Delete <strong>'Personal'</strong>?
+      </p>
+      <p style="font-size:var(--typography-font-size-sm);color:var(--color-surface-text-muted)">
+        This category has no todos. This action cannot be undone.
+      </p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal('modal-cat-delete-empty')">Cancel</button>
+      <button class="btn-danger" onclick="closeModal('modal-cat-delete-empty')">Delete Category</button>
+    </div>
+  </div>
+</div>
+
+<!-- Todo delete confirmation -->
+<div id="modal-todo-delete" class="modal-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="todo-del-title">
+  <div class="modal-box xs glass-primary">
+    <div class="modal-header">
+      <h2 id="todo-del-title">Delete Todo</h2>
+      <button class="icon-btn" onclick="closeModal('modal-todo-delete')" aria-label="Close dialog">✕</button>
+    </div>
+    <p style="margin-bottom:var(--spacing-8);font-size:var(--typography-font-size-md)">
+      Delete <strong>'Buy oat milk'</strong>? This action cannot be undone.
+    </p>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal('modal-todo-delete')">Cancel</button>
+      <button class="btn-danger" onclick="closeModal('modal-todo-delete')">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast — duplicate category (interaction decision #1) -->
+<div id="toast" class="toast glass-primary hidden" role="alert" aria-live="polite">
+  <span id="toast-msg" style="flex:1;color:var(--color-surface-text-primary)">A category named 'Work' already exists</span>
+  <button onclick="dismissToast()" aria-label="Dismiss notification">✕</button>
+</div>
+
+<!-- ── JavaScript (mockup interactions only) ──────────────────────────────── -->
+<script>
+  // ─── Calendar data ────────────────────────────────────────────────────────
+  const TODAY_STR = '2026-06-15';
+  const TODO_DATES = { '2026-06-16': 1, '2026-06-19': 1, '2026-06-20': 1, '2026-06-25': 1 };
+
+  let calYear = 2026;
+  let calMonth = 5; // 0-indexed; June
+  let selectedDate = null;
+
+  const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  function renderCalendar() {
+    const label = document.getElementById('cal-label');
+    label.textContent = MONTH_NAMES[calMonth] + ' ' + calYear;
+
+    const body = document.getElementById('cal-body');
+    body.innerHTML = '';
+
+    const firstDow = new Date(calYear, calMonth, 1).getDay();
+    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+    let cells = [];
+    for (let i = 0; i < firstDow; i++) cells.push('<td></td>');
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const padM = String(calMonth + 1).padStart(2, '0');
+      const padD = String(day).padStart(2, '0');
+      const dateStr = `${calYear}-${padM}-${padD}`;
+      const isToday = dateStr === TODAY_STR;
+      const isSelected = dateStr === selectedDate;
+      const hasMarker = !!TODO_DATES[dateStr];
+      const cnt = TODO_DATES[dateStr] || 0;
+
+      const cls = ['cal-day', isToday && !isSelected ? 'today' : '', isSelected ? 'selected' : ''].filter(Boolean).join(' ');
+      const dot = hasMarker && !isSelected ? '<span class="cal-dot" aria-hidden="true"></span>' : '';
+      const ariaLabel = `${MONTH_NAMES[calMonth]} ${day}${cnt ? ' — ' + cnt + ' todo' : ''}`;
+
+      cells.push(`<td><button class="${cls}" aria-label="${ariaLabel}" aria-pressed="${isSelected}" onclick="selectDate('${dateStr}')">${day}${dot}</button></td>`);
+    }
+
+    let rows = '';
+    let row = [];
+    cells.forEach((cell, i) => {
+      row.push(cell);
+      if ((i + 1) % 7 === 0) { rows += '<tr>' + row.join('') + '</tr>'; row = []; }
+    });
+    if (row.length) rows += '<tr>' + row.join('') + '</tr>';
+    body.innerHTML = rows;
+  }
+
+  function calPrev() {
+    // interaction decision #4: navigating month clears date filter
+    if (selectedDate) clearDateFilter();
+    calMonth--;
+    if (calMonth < 0) { calMonth = 11; calYear--; }
+    renderCalendar();
+  }
+
+  function calNext() {
+    if (selectedDate) clearDateFilter();
+    calMonth++;
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    renderCalendar();
+  }
+
+  function selectDate(dateStr) {
+    if (selectedDate === dateStr) {
+      // Toggle off — click same date again deselects
+      selectedDate = null;
+      clearDateFilter();
+    } else {
+      selectedDate = dateStr;
+      const d = new Date(dateStr + 'T12:00:00');
+      const label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      document.getElementById('chip-date-label').textContent = label;
+      document.getElementById('chip-date').style.display = '';
+      updateChipsVisibility();
+    }
+    renderCalendar();
+  }
+
+  // ─── Modal helpers ────────────────────────────────────────────────────────
+  function showModal(id) {
+    document.getElementById(id).classList.remove('hidden');
+    // Focus first focusable element in modal for a11y
+    const first = document.getElementById(id).querySelector('button, input, select, textarea');
+    if (first) first.focus();
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.add('hidden');
+  }
+
+  // Click outside to close
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) this.classList.add('hidden');
+    });
+  });
+
+  // Escape to close
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay:not(.hidden)').forEach(m => m.classList.add('hidden'));
+      const toast = document.getElementById('toast');
+      if (!toast.classList.contains('hidden')) dismissToast();
+    }
+  });
+
+  // ─── Screen switcher (demo only) ────────────────────────────────────────
+  function showScreen(id) {
+    document.getElementById('screen-data').style.display = id === 'screen-data' ? '' : 'none';
+    document.getElementById('screen-empty').style.display = id === 'screen-empty' ? '' : 'none';
+    document.getElementById('date-empty-state').style.display = 'none';
+    document.querySelectorAll('.demo-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // ─── Date filter (Screen 5) ─────────────────────────────────────────────
+  let dateFilterActive = false;
+
+  function toggleDateFilter() {
+    if (dateFilterActive) {
+      clearDateFilter();
+    } else {
+      // Show Screen 5: date selected, todo visible
+      selectDate('2026-06-20');
+      document.getElementById('screen-data').style.display = 'none';
+      document.getElementById('screen-empty').style.display = 'none';
+      document.getElementById('date-empty-state').style.display = 'none';
+      // Show a single card that matches Jun 20
+      const dentistCard = document.querySelectorAll('.todo-card')[3];
+      // Reveal only dentist card by toggling screen-data and showing a custom view
+      document.getElementById('screen-data').style.display = '';
+      // In a real implementation cards are filtered; mockup uses CSS visibility trick
+      document.querySelectorAll('.todo-card').forEach((c, i) => {
+        c.style.display = i === 3 ? '' : 'none';
+      });
+      dateFilterActive = true;
+    }
+  }
+
+  function clearDateFilter() {
+    selectedDate = null;
+    document.getElementById('chip-date').style.display = 'none';
+    updateChipsVisibility();
+    document.querySelectorAll('.todo-card').forEach(c => c.style.display = '');
+    document.getElementById('screen-data').style.display = '';
+    document.getElementById('date-empty-state').style.display = 'none';
+    dateFilterActive = false;
+    renderCalendar();
+  }
+
+  // ─── Category filter ─────────────────────────────────────────────────────
+  let activeCategoryId = null;
+
+  function toggleCategory(btn, catId) {
+    const wasSelected = btn.classList.contains('selected');
+    document.querySelectorAll('.category-btn').forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-selected','false'); });
+    if (wasSelected) {
+      activeCategoryId = null;
+      document.getElementById('chip-category').style.display = 'none';
+    } else {
+      btn.classList.add('selected');
+      btn.setAttribute('aria-selected','true');
+      activeCategoryId = catId;
+      const name = btn.querySelector('span:first-child').textContent;
+      document.getElementById('chip-category').firstChild.textContent = 'Category: ' + name + ' ';
+      document.getElementById('chip-category').style.display = '';
+    }
+    updateChipsVisibility();
+  }
+
+  function clearCategoryFilter() {
+    activeCategoryId = null;
+    document.querySelectorAll('.category-btn').forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-selected','false'); });
+    document.getElementById('chip-category').style.display = 'none';
+    updateChipsVisibility();
+  }
+
+  function updateChipsVisibility() {
+    const chipsDiv = document.getElementById('filter-chips');
+    const divider = document.getElementById('chips-divider');
+    const anyChip = activeCategoryId || selectedDate ||
+      document.querySelector('input[name=status]:checked').value !== 'all' ||
+      document.querySelector('input[name=priority]:checked').value !== 'all' ||
+      document.querySelector('input[name=duedate]:checked').value !== 'all';
+
+    chipsDiv.style.display = anyChip ? '' : 'none';
+    divider.style.display = anyChip ? '' : 'none';
+    document.getElementById('clear-filters-btn').disabled = !anyChip;
+    document.getElementById('clear-filters-btn').setAttribute('aria-disabled', anyChip ? 'false' : 'true');
+  }
+
+  // ─── Filter radios ───────────────────────────────────────────────────────
+  function applyFilter() { updateChipsVisibility(); }
+
+  // ─── Clear all filters (interaction decision #5) ─────────────────────────
+  function clearFilters() {
+    clearCategoryFilter();
+    clearDateFilter();
+    document.querySelectorAll('input[name=status]')[0].checked = true;
+    document.querySelectorAll('input[name=priority]')[0].checked = true;
+    document.querySelectorAll('input[name=duedate]')[0].checked = true;
+    updateChipsVisibility();
+  }
+
+  // ─── Add category ────────────────────────────────────────────────────────
+  function toggleAddCat() {
+    document.getElementById('add-cat-area').style.display = 'none';
+    const inp = document.getElementById('new-cat-input');
+    inp.style.display = '';
+    inp.focus();
+  }
+
+  function tryAddCategory() {
+    const name = document.getElementById('new-cat-input').value.trim();
+    if (!name) return;
+    // Duplicate check — mockup shows toast
+    const existing = Array.from(document.querySelectorAll('.category-btn span:first-child')).map(s => s.textContent.toLowerCase());
+    if (existing.includes(name.toLowerCase())) {
+      document.getElementById('toast-msg').textContent = `A category named '${name}' already exists`;
+      document.getElementById('toast').classList.remove('hidden');
+      return;
+    }
+    // TODO: append new category row to list (stubbed — mockup only)
+    alert(`Category '${name}' would be added here (stub).`);
+    document.getElementById('new-cat-input').style.display = 'none';
+    document.getElementById('new-cat-input').value = '';
+    document.getElementById('add-cat-area').style.display = '';
+  }
+
+  // ─── Rename inline (interaction decision #2) ─────────────────────────────
+  function startRename(btn, catId, currentName) {
+    const inp = document.getElementById('rename-input');
+    inp.value = currentName;
+    inp.style.display = '';
+    inp.focus();
+    inp.dataset.catId = catId;
+  }
+
+  // ─── Toast ───────────────────────────────────────────────────────────────
+  function showToast() {
+    document.getElementById('toast-msg').textContent = "A category named 'Work' already exists";
+    document.getElementById('toast').classList.remove('hidden');
+  }
+
+  function dismissToast() {
+    document.getElementById('toast').classList.add('hidden');
+  }
+
+  // ─── Init ─────────────────────────────────────────────────────────────────
+  renderCalendar();
+  updateChipsVisibility();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "last_updated": "2026-06-15",
+  "artifacts": [
+    {
+      "story_id": "TODO-001",
+      "stage": "wireframe",
+      "status": "draft",
+      "files": [
+        "docs/design/wireframes/todo-app.wireframe.md",
+        "docs/design/wireframes/todo-app.wireframe.html",
+        "docs/design/wireframes/todo-app.wireframe.excalidraw"
+      ]
+    }
+  ]
+}
